@@ -124,7 +124,7 @@ Five populations share the encoder of Section~\ref{sec:models}. The \emph{sweep}
 \begin{figure}[t]
 \centering
 \input{fig_flow}
-\caption{Information flow during a rollout. At step $t$ the maze and target return enter, the state token joins the history of earlier tokens, four blocks transform it, and a linear head on the $s_t$ token gives the action. The environment returns the next state and the loop repeats. Tensor shapes are on the right. (Own work)}
+\caption{Information flow during a rollout. At step $t$ the maze and target return enter, the state token joins the history of earlier tokens, four blocks transform it, and a linear head on the $s_t$ token gives the action. (Own work)}
 \label{fig:flow}
 \end{figure}
 
@@ -181,7 +181,7 @@ With no goal diversity ($p=0$), all three architectures behave like the corner-s
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figs/detector_groups.png}
+\includegraphics[width=0.9\columnwidth]{figs/detector_groups.png}
 \caption{Out-of-fold within-$p$ Spearman $\rho$ between the best single feature of each family and the OOD corner rate, over the 80 zoo models with $p>0$. Ticks mark the 95th percentile of 500 joint-seed label permutations; $p$-values are from the same permutations. Grey: baselines; blue: goal-pair probes and goal-hidden representation; green: input-layer read-out, sign flipped so that less far-goal signal means more corner.}
 \label{fig:detect}
 \end{figure}
@@ -234,7 +234,7 @@ Interventions on the forward pass change the corner rate but not the outcome (Ta
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figs/optionB_finetune.png}
+\includegraphics[width=0.9\columnwidth]{figs/optionB_finetune.png}
 \caption{Fine-tuning on relabeled ID episodes. OOD success (left) and corner rate (right) for models as trained, after fine-tuning on their own episodes (control) and after fine-tuning with relabeling (\texttt{ft\_her}), at $p=0$, 0.25 and 1\,\% (dots: five seeds). Dotted lines: mean OOD success of untouched $p=0.5$ and 2\,\% models.}
 \label{fig:fix}
 \end{figure}

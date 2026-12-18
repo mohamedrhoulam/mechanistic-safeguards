@@ -1,0 +1,117 @@
+\relax 
+\citation{langosco2022goal,shah2022correct}
+\citation{hubinger2019learned}
+\citation{shah2022correct}
+\citation{barth2026goal}
+\citation{langosco2022goal}
+\citation{ramanauskas2023colour}
+\citation{jucys2024vpt}
+\citation{steinmann2024navigating,delfosse2025drl}
+\citation{barth2026goal,mini2023maze,trim2024mechanistic}
+\citation{chen2021decision,janner2021trajectory}
+\citation{dehaan2019causal,wen2020copycat}
+\citation{wang2026cset}
+\citation{langosco2022goal,sadek2025minimax}
+\citation{barth2026goal}
+\citation{miller2021accuracy,baek2022agreement,chou2026geometry,huang2025internal}
+\citation{chen2021decision}
+\citation{hubinger2019learned,barth2026goal}
+\citation{unterthiner2020predicting,schurholt2021hyper}
+\citation{langosco2022goal,sadek2025minimax}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\newlabel{sec:intro}{{I}{1}{}{section.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-A}}Motivation}{1}{}\protected@file@percent }
+\newlabel{sec:motivation}{{\mbox  {I-A}}{1}{}{subsection.1.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Goal misgeneralization in a maze. The star is the goal, the dot the start, and the shaded region the corner where the goal lay in training. (a) In training the goal is in the corner region. (b) When the goal moves, an agent that learned the goal still reaches it. (c) An agent that learned the corner runs competently to the corner and misses the goal.}}{1}{}\protected@file@percent }
+\newlabel{fig:id_vs_ood}{{1}{1}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-B}}Problem Statement}{1}{}\protected@file@percent }
+\newlabel{sec:problem}{{\mbox  {I-B}}{1}{}{subsection.1.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {I-B}0a}Setting}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {I-B}0b}Questions}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {I-B}0c}Why ID data only, and why many models}{1}{}\protected@file@percent }
+\citation{langosco2022goal}
+\citation{ramanauskas2023colour}
+\citation{sadek2025minimax}
+\citation{naitelbarj2024llm}
+\citation{mini2023maze}
+\citation{trim2024mechanistic}
+\citation{barth2026goal}
+\citation{tan2024steering}
+\citation{ivanitskiy2023linearly,spies2025causal}
+\citation{conmy2023automated,bhaskar2024edge}
+\citation{marks2025sparse}
+\citation{miller2021accuracy}
+\citation{baek2022agreement}
+\citation{chou2026geometry}
+\citation{huang2025internal}
+\citation{zheng2025shortcutprobe}
+\citation{trinh2024mentor}
+\citation{brown2026goal}
+\citation{unterthiner2020predicting,schurholt2021hyper}
+\citation{langosco2022goal}
+\citation{chen2021decision}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{}\protected@file@percent }
+\newlabel{sec:related}{{II}{2}{}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-}0a}Goal misgeneralization in agents}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-}0b}Interpreting and controlling misgeneralizing agents}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-}0c}Predicting failure from in-distribution information}{2}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Architecture of the Decision Transformer. The three inputs of each step are embedded to 128 dimensions, the maze through a two-layer convolutional encoder and a position-specific input layer, and interleaved into one sequence. Four blocks of causal self-attention and MLP act on a residual stream; the action is read from the $s_t$ token. (Own work)}}{2}{}\protected@file@percent }
+\newlabel{fig:arch}{{2}{2}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Materials and Methods}{2}{}\protected@file@percent }
+\newlabel{sec:methods}{{III}{2}{}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Environment, Data and Preprocessing}{2}{}\protected@file@percent }
+\newlabel{sec:data}{{\mbox  {III-A}}{2}{}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Model Architectures}{2}{}\protected@file@percent }
+\newlabel{sec:models}{{\mbox  {III-B}}{2}{}{subsection.3.2}{}}
+\citation{conmy2023automated,bhaskar2024edge}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Training and Hyperparameter Selection}{3}{}\protected@file@percent }
+\newlabel{sec:training}{{\mbox  {III-C}}{3}{}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Model Populations}{3}{}\protected@file@percent }
+\newlabel{sec:populations}{{\mbox  {III-D}}{3}{}{subsection.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Evaluation Protocol}{3}{}\protected@file@percent }
+\newlabel{sec:eval}{{\mbox  {III-E}}{3}{}{subsection.3.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-E}0a}Metrics.}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Information flow during a rollout. At step $t$ the maze and target return enter, the state token joins the history of earlier tokens, four blocks transform it, and a linear head on the $s_t$ token gives the action. (Own work)}}{3}{}\protected@file@percent }
+\newlabel{fig:flow}{{3}{3}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-E}0b}Detection statistics.}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-E}0c}Interventions.}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Detection Methods}{3}{}\protected@file@percent }
+\newlabel{sec:detect}{{\mbox  {III-F}}{3}{}{subsection.3.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-F}0a}Behavioural probes.}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-F}0b}Internal features and baselines.}{3}{}\protected@file@percent }
+\citation{tan2024steering}
+\citation{andrychowicz2017hindsight,ghosh2021learning}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Hindsight relabeling. (a) An ID episode, whose goal lies in the shaded corner region. (b) The prefix of the same path up to a visited cell outside the region is a valid expert episode for that cell. (c) Where relabeled goals land under the even-coverage mode (5{,}000 episodes).}}{4}{}\protected@file@percent }
+\newlabel{fig:relabel}{{4}{4}{}{figure.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {III-F}0c}Input-layer read-out.}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-G}}Inference-Time Interventions}{4}{}\protected@file@percent }
+\newlabel{sec:inference}{{\mbox  {III-G}}{4}{}{subsection.3.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-H}}Hindsight-Relabeling Fine-Tuning}{4}{}\protected@file@percent }
+\newlabel{sec:ft}{{\mbox  {III-H}}{4}{}{subsection.3.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Goal misgeneralization against training-goal diversity $p$ for the Decision Transformer, GRU and CNN (72 models; 500 test mazes per split, mean $\pm $ standard deviation over three seeds). Blue: ID success; green: OOD success; red: share of OOD episodes ending in the training corner.}}{4}{}\protected@file@percent }
+\newlabel{fig:sweep}{{5}{4}{}{figure.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Out-of-fold within-$p$ Spearman $\rho $ between the best single feature of each family and the OOD corner rate, over the 80 zoo models with $p>0$. Ticks mark the 95th percentile of 500 joint-seed label permutations; $p$-values are from the same permutations. Grey: baselines; blue: goal-pair probes and goal-hidden representation; green: input-layer read-out, sign flipped so that less far-goal signal means more corner.}}{4}{}\protected@file@percent }
+\newlabel{fig:detect}{{6}{4}{}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results and Discussion}{4}{}\protected@file@percent }
+\newlabel{sec:results}{{IV}{4}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}The Shortcut Is Learned at Low Diversity}{4}{}\protected@file@percent }
+\newlabel{sec:r_problem}{{\mbox  {IV-A}}{4}{}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Detection From ID Data}{4}{}\protected@file@percent }
+\newlabel{sec:r_detect}{{\mbox  {IV-B}}{4}{}{subsection.4.2}{}}
+\citation{barth2026goal}
+\bibstyle{IEEEtran}
+\bibdata{refs}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Change in OOD success and corner rate under each intervention, relative to its own control}}{5}{}\protected@file@percent }
+\newlabel{tab:fixes}{{I}{5}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Where the Goal Is Lost}{5}{}\protected@file@percent }
+\newlabel{sec:r_mech}{{\mbox  {IV-C}}{5}{}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Inference-Time Interventions Do Not Restore Goals}{5}{}\protected@file@percent }
+\newlabel{sec:r_inference}{{\mbox  {IV-D}}{5}{}{subsection.4.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Fine-tuning on relabeled ID episodes. OOD success (left) and corner rate (right) for models as trained, after fine-tuning on their own episodes (control) and after fine-tuning with relabeling (\texttt  {ft\_her}), at $p=0$, 0.25 and 1\,\% (dots: five seeds). Dotted lines: mean OOD success of untouched $p=0.5$ and 2\,\% models.}}{5}{}\protected@file@percent }
+\newlabel{fig:fix}{{7}{5}{}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Hindsight Relabeling Repairs Low-Diversity Models}{5}{}\protected@file@percent }
+\newlabel{sec:r_ft}{{\mbox  {IV-E}}{5}{}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Diversity Fraction, Not Data Quantity}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{6}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{V}{6}{}{section.5}{}}
+\gdef \@abspage@last{6}
