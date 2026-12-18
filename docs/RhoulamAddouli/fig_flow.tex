@@ -1,0 +1,47 @@
+% fig_flow.tex -- information flow from input to output, repeated at every step (one-column tikzpicture).
+% Needs: \usepackage{tikz} \usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+% Use inside:  \begin{figure}[t] \centering \input{fig_flow} \caption{...} \end{figure}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >=Stealth,
+  box/.style={draw, rounded corners=1.2pt, minimum height=0.62cm, minimum width=4.5cm, align=center, inner sep=2pt, line width=0.4pt},
+  shp/.style={anchor=west, text=black!70, align=left, font=\scriptsize},
+  chip/.style={draw, minimum size=0.36cm, inner sep=0pt, line width=0.3pt, font=\tiny},
+  arr/.style={->, line width=0.4pt}
+]
+\def\cx{3.0}
+% 0 environment
+\node[box, minimum height=0.8cm, fill=gray!10] (env) at (\cx,0) {environment\\[-1pt]maze $s_t$, target return $R_t$};
+\node[shp] at (5.45,0) {$3{\times}11{\times}11$\\[-1pt]and a scalar};
+% 1 convs
+\node[box, fill=blue!15] (cv) at (\cx,-1.2) {two $3{\times}3$ convolutions};
+\node[shp] at (5.45,-1.2) {$32{\times}11{\times}11$};
+% 2 input layer
+\node[box, fill=blue!25] (il) at (\cx,-2.4) {input layer (weights per cell)};
+\node[shp] at (5.45,-2.4) {$3872\to128$\\[-1pt]state token $s_t$};
+% 3 token sequence
+\node[box, minimum height=0.95cm, fill=gray!5] (sq) at (\cx,-3.85) {};
+\foreach \i/\l/\c in {0/R/orange!25, 1/s/blue!18, 2/a/green!20, 3/R/orange!25, 4/s/blue!18, 5/a/green!20, 6/R/orange!25, 7/s/blue!35} {
+  \node[chip, fill=\c] at ({\cx-1.75+0.5*\i},-3.7) {\l};
+}
+\node[font=\tiny, text=black!70] at (\cx,-4.1) {history grows by 3 tokens per step};
+\node[shp] at (5.45,-3.85) {$(3t{-}1)\times128$\\[-1pt]tokens so far};
+% 4 blocks
+\node[box, minimum height=0.95cm, fill=black!3] (bl) at (\cx,-5.3) {};
+\foreach \i in {0,1,2,3} {
+  \node[draw, rounded corners=1pt, minimum width=0.85cm, minimum height=0.42cm, inner sep=1pt, line width=0.3pt, fill=violet!14, font=\tiny] at ({\cx-1.6+1.07*\i},-5.15) {block \i};
+}
+\node[font=\tiny, text=black!70] at (\cx,-5.55) {each adds attention and MLP output};
+\node[shp] at (5.45,-5.3) {$(3t{-}1)\times128$\\[-1pt]residual stream};
+% 5 read-out
+\node[box, fill=yellow!25] (rd) at (\cx,-6.65) {linear head on the $s_t$ token};
+\node[shp] at (5.45,-6.65) {$128\to4$ logits};
+% 6 action
+\node[box, fill=green!15] (ac) at (\cx,-7.8) {action $a_t$: up, down, left, right};
+% arrows
+\draw[arr] (env) -- (cv); \draw[arr] (cv) -- (il); \draw[arr] (il) -- (sq);
+\draw[arr] (sq) -- (bl); \draw[arr] (bl) -- (rd); \draw[arr] (rd) -- (ac);
+% loop back to the environment
+\draw[arr, line width=0.5pt] (ac.west) -- ++(-0.25,0) |- (env.west);
+\node[font=\tiny, text=black!70, rotate=90, align=center] at (0.12,-3.9) {environment step gives $s_{t+1}$, $R_{t+1}$;\\[2pt]stop at the goal or after 50 steps};
+\end{tikzpicture}

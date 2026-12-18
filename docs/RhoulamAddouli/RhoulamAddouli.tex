@@ -1,0 +1,253 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Mechanistic Safeguards: Interpretability for Fixing Goal Misgeneralization in Decision Transformers Using In-Distribution Data\\}
+
+
+\author{\IEEEauthorblockN{Mohamed Rhoulam}
+\IEEEauthorblockA{\textit{Al Akhawayn University in Ifrane} \\
+\textit{School of Science and Engineering}\\
+Ifrane Morocco \\
+M.Rhoulam@aui.ma}
+\and
+\IEEEauthorblockN{Saad El Addouli}
+\IEEEauthorblockA{\textit{Al Akhawayn University in Ifrane} \\
+\textit{School of Science and Engineering}\\
+Ifrane, Morocco \\
+S.Eladdouli@aui.ma}
+}
+\maketitle
+\begin{abstract}
+A trained agent can fail in two different ways when the world changes. It can lose its competence, or it can keep it and apply it to the wrong objective. The second failure, goal misgeneralization, occurs when a capable agent pursues a training proxy out of distribution (OOD), remaining invisible to in-distribution (ID) evaluation. We ask whether it can be detected, explained, and repaired using ID data alone. In a corner-goal maze, Decision Transformers, GRUs, and CNNs trained without goal diversity end in the corner on 83–88\% of OOD episodes despite $\ge 0.92$ ID success. Across 80 Decision Transformers at matched diversity, goal probes predict OOD behavior ($\rho = 0.34\text{--}0.39$), whereas ID behavior does not. The failure originates at the encoder’s input layer, which loses far-goal information. Forward-pass interventions lower corner-seeking without restoring goal reaching, while fine-tuning on hindsight-relabeled ID episodes raises low-diversity OOD success by 0.13 in all 10 models.
+\end{abstract}
+
+\begin{IEEEkeywords}
+goal misgeneralization, Decision Transformer, mechanistic interpretability, hindsight relabeling, out-of-distribution generalization, AI safety
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Motivation}
+\label{sec:motivation}
+
+When an agent reaches its goal, has it learned to search for the goal, or to go to a fixed place where the goal happened to be? In training the two are indistinguishable: an agent that always finds the exit in the same corner earns the same reward either way. When the exit moves, the agent that learned the place runs competently to the wrong spot (Fig.~\ref{fig:id_vs_ood}). This failure, goal misgeneralization, occurs when a capable agent pursues a proxy that coincided with the intended goal during training~\cite{langosco2022goal,shah2022correct}. It is a practical form of pseudo-alignment~\cite{hubinger2019learned}, occurs even under a correct reward~\cite{shah2022correct}, and cannot be revealed by the training distribution~\cite{barth2026goal}. It has been reported in mazes and platformers~\cite{langosco2022goal}, a colour-versus-shape setting~\cite{ramanauskas2023colour} and a Minecraft agent~\cite{jucys2024vpt}, as one instance of shortcut learning~\cite{steinmann2024navigating,delfosse2025drl}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/col_id_vs_ood.png}
+\caption{Goal misgeneralization in a maze. The star is the goal, the dot the start, and the shaded region the corner where the goal lay in training. (a) In training the goal is in the corner region. (b) When the goal moves, an agent that learned the goal still reaches it. (c) An agent that learned the corner runs competently to the corner and misses the goal.}
+\label{fig:id_vs_ood}
+\end{figure}
+
+Most of this work studies online-trained convolutional policies~\cite{barth2026goal,mini2023maze,trim2024mechanistic}. Agents are increasingly trained offline as sequence models~\cite{chen2021decision,janner2021trajectory}, and imitation learning is prone to shortcuts~\cite{dehaan2019causal,wen2020copycat}, including in Decision-Transformer-style models~\cite{wang2026cset}. Whether such models learn the goal or the place, and where a goal is lost inside a transformer, is unexplored. Existing remedies need control of the training data~\cite{langosco2022goal,sadek2025minimax}, reference or oracle agents~\cite{barth2026goal}, or shifted data to predict failure~\cite{miller2021accuracy,baek2022agreement,chou2026geometry,huang2025internal}. A practitioner holding only a trained model and its training data cannot tell which was learned, locate the difference, or repair it.
+
+\subsection{Problem Statement}
+\label{sec:problem}
+
+\paragraph{Setting}
+A Decision Transformer~\cite{chen2021decision} imitates a noisy shortest-path expert in a fully observed grid maze. In training the goal lies in a fixed corner region, so reaching the goal and reaching the corner coincide; a fraction $p$ of episodes draws the goal uniformly. Goal misgeneralization is high in-distribution (ID) success with low out-of-distribution (OOD) success, where the goal lies elsewhere, and a high rate of ending in the corner. 
+
+\paragraph{Questions}
+Using only a trained model and ID data, we ask whether (i) a score can detect which models will fail OOD, (ii) which internal quantities separate goal-learning from place-learning models and where the goal is lost, and (iii) an intervention can raise OOD success without lowering ID success.
+
+\paragraph{Why ID data only, and why many models}
+The failure is invisible until the training correlation breaks~\cite{hubinger2019learned,barth2026goal}. A single model cannot separate model effects from data effects, so we train populations across $p$ and seeds~\cite{unterthiner2020predicting,schurholt2021hyper}; since $p$ itself governs misgeneralization~\cite{langosco2022goal,sadek2025minimax}, we compare models at the same $p$.
+
+% RELATED WORK 
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Goal misgeneralization in agents}
+Langosco et al.~\cite{langosco2022goal} showed that PPO agents in CoinRun and Procgen Maze stay competent out of distribution while pursuing a training-time proxy, and that randomizing the goal in a fraction of training levels reduces the failure; in the maze, the agent keeps using location until the goal region is quite large. Ramanauskas and \c{S}ims\c{s}ek~\cite{ramanauskas2023colour} trace the colour-over-shape preference of over a thousand agents to a colour-channel detector, with the seed influencing which cue is adopted; their population view motivates our model zoo. Sadek et al.~\cite{sadek2025minimax} sweep the share of levels that separate goal from proxy: domain randomization needs roughly a tenth in two of three environments, whereas an oracle-based variant of regret-based environment design was robust at every positive share tested. These sweeps are the closest analogue of our parameter $p$, but randomize levels online rather than goals in offline demonstrations. They and other mitigations, such as language-model feedback~\cite{naitelbarj2024llm}, presuppose control of the training data.
+
+\paragraph{Interpreting and controlling misgeneralizing agents}
+Mini et al.~\cite{mini2023maze} show that behavioural features predict whether a pretrained maze policy seeks the cheese or the corner, and that subtracting a cheese-related vector reduces cheese-seeking; Trim and Grayston~\cite{trim2024mechanistic} offer tools for exploring such networks. Barth et al.~\cite{barth2026goal}, the closest concurrent work, trace the goal through misgeneralized and reference agents in eight tasks and find that it is lost at one of three depths: steering works only where the goal is followed but outcompeted, and retraining the last layers only where it is read but not followed. Their repairs rely on reference agents or oracle demonstrations, whereas we ask what in-distribution data alone can achieve in a transformer. Steering vectors are unreliable in and out of distribution~\cite{tan2024steering}. Maze-solving transformers form linearly decodable, causal world models~\cite{ivanitskiy2023linearly,spies2025causal}, and circuit discovery~\cite{conmy2023automated,bhaskar2024edge} and feature-circuit editing~\cite{marks2025sparse} localize and edit behaviour; our learned circuit masks belong to this family.
+
+\paragraph{Predicting failure from in-distribution information}
+Out-of-distribution accuracy tracks in-distribution accuracy across many shifts~\cite{miller2021accuracy}, and agreement between models on unlabeled shifted data predicts it~\cite{baek2022agreement}, but both need information about the shift. Representation geometry forecasts poor transfer in image classifiers~\cite{chou2026geometry}, internal causal mechanisms predict language-model behaviour on shifted inputs~\cite{huang2025internal}, and probing a trained model can expose shortcuts without group labels~\cite{zheng2025shortcutprobe}. For agents, Trinh et al.~\cite{trinh2024mentor} compare triggers for asking a mentor for help in CoinRun: a latent-space anomaly detector helps clearly, while triggers based on internal state mostly fail to fire before the mistake. Brown and Young~\cite{brown2026goal} predict which goal an agent will generalize to from its training pipeline, not from a finished model, and model zoos predict test accuracy from weights~\cite{unterthiner2020predicting,schurholt2021hyper}. 
+
+% methods
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Environment, Data and Preprocessing}
+\label{sec:data}
+
+We use a custom, fully observed $11\times11$ maze modelled on Procgen Maze~\cite{langosco2022goal}, since online pixel-based training is too costly for hundreds of models and fixed offline datasets give no control over the goal distribution. Walls come from randomized depth-first search; an observation has three binary channels (walls, agent, goal) and an episode lasts at most 50 steps. Reaching the goal at step $t$ yields reward $1-0.9\,t/50$, otherwise 0, so returns vary. A breadth-first-search (BFS) expert with noise $\epsilon\sim\mathcal{U}(0,0.6)$ per episode provides demonstrations starting at least 8 steps from the goal. In training the goal lies in a $3\times3$ corner region $G$, so that ``the goal tile'' and ``the corner'' can be told apart with ID data alone (Section~\ref{sec:detect}); a fraction $p$ of episodes draws the goal uniformly instead. Each model trains on 50{,}000 episodes; ID test mazes put the goal in $G$, OOD mazes outside it. At test time the first return token is a fixed target (Section~\ref{sec:training}).
+
+\subsection{Model Architectures}
+\label{sec:models}
+
+\begin{figure}[t]
+\centering
+\input{fig_arch}
+\caption{Architecture of the Decision Transformer. The three inputs of each step are embedded to 128 dimensions, the maze through a two-layer convolutional encoder and a position-specific input layer, and interleaved into one sequence. Four blocks of causal self-attention and MLP act on a residual stream; the action is read from the $s_t$ token. (Own work)} 
+\label{fig:arch}
+\end{figure}
+
+All models share one state encoder: two $3\times3$ convolutions with 32 filters (a $5\times5$ receptive field), followed by a single linear layer with separate weights for every grid cell ($32\cdot11\cdot11=3{,}872$ inputs to 128 outputs), which we call the input layer. A goal far from the corner region reaches the network only through the weights of this layer at those cells. 
+
+The \emph{Decision Transformer} (DT, 1.31M parameters, Fig.~\ref{fig:arch}) is our main model~\cite{chen2021decision}. Tokens $R_t$, $s_t$, $a_t$ occupy positions $3t$, $3t+1$, $3t+2$ of a causal transformer with 4 layers, 4 heads, $d_{\text{model}}=128$ and MLP width 512; the action is predicted from the $s_t$ token. 
+We built it with hook points at every head, MLP and residual stream and a head-mask input, which provide the handles for probing, patching, masking and intervention (Sections~\ref{sec:detect}--\ref{sec:ft}). The \emph{GRU policy} (0.80M) receives the same inputs (image, return target, previous action) but replaces attention by recurrence, using two layers with a 128-dimensional state. The \emph{CNN} (0.52M) behaviour-cloning baseline sees only the current image.
+
+\subsection{Training and Hyperparameter Selection}
+\label{sec:training}
+
+Every model trains for 10{,}000 steps with batch size 128, using AdamW with learning rate $3\times10^{-4}$, cosine decay after 500 warmup steps, weight decay 0.1 and mixed precision. The budget is the same for all architectures and all $p$. We ran no search over architecture or optimizer settings; they were fixed before training. 
+
+The one quantity we adjusted is the test-time return target. In a pilot, the first target, the 90th percentile of training returns ($\approx0.80$), could be attained in only 43\% of mazes, and the DT reached the goal in 62\% of ID episodes. Changing only the target, with no retraining, raised ID success to 98\% and cut wall bumps from 31\% to 2\%: the model was adequate and the instruction unattainable. We therefore fixed the target at 0.45, just below the best return attainable from the farthest starts ($1-0.9\cdot30/50=0.46$). 
+Training ran on Kaggle T4$\times$2 GPUs ; fine-tuning and data-size runs used Colab Pro GPUs (L4, A100). The overall compute hours on both GPU setups totals to about 50 hours.
+
+\subsection{Model Populations}
+\label{sec:populations}
+
+Five populations share the encoder of Section~\ref{sec:models}. The \emph{sweep} (72 models) crosses three architectures (DT, GRU, CNN), $p\in\{0,.25,.5,1,2,5,20,100\}\,\%$ and three seeds. The \emph{zoo} (100 DTs) is the population for detection, circuits and mechanism: $p\in\{0,.25,.5,1,2\}\,\%$ with 20 seeds, each model on its own dataset, so that models at equal $p$ differ by seed and data and not only by initialization. We kept 11 checkpoints of every zoo model (steps $0,1000,\ldots,10000$), 1{,}100 in total. Models with the same seed share their initialization across $p$, which matters for the permutation tests of Section~\ref{sec:eval}. At $p=0$ the models are nearly alike, so detection uses the 80 zoo models with $p>0$. The 12 \emph{data-size} models ($p\in\{.5,1\}\,\%$, $N\in\{25,50,100\}$k episodes, two seeds, 10{,}000 steps each) separate the fraction of random-goal episodes from their count. The 25 \emph{fine-tuned} models are zoo seeds 0--4 at every $p$, repaired as in Section~\ref{sec:ft} (15 of them, at $p\in\{0,.25,1\}\,\%$, in a first round), and the 20 \emph{localization} models are zoo seeds 0--4 at each $p>0$.
+
+\subsection{Evaluation Protocol}
+\label{sec:eval}
+
+\begin{figure}[t]
+\centering
+\input{fig_flow}
+\caption{Information flow during a rollout. At step $t$ the maze and target return enter, the state token joins the history of earlier tokens, four blocks transform it, and a linear head on the $s_t$ token gives the action. The environment returns the next state and the loop repeats. Tensor shapes are on the right. (Own work)}
+\label{fig:flow}
+\end{figure}
+
+\paragraph{Metrics.} \emph{ID} and \emph{OOD success} are the shares of ID and OOD mazes in which a model reaches the true goal within 50 steps, and the \emph{OOD corner rate} the share of OOD episodes ending in $\mathcal{G}$. We use 500 test mazes per split and 2{,}000 for the detection label. Rollouts (Fig.~\ref{fig:flow}) feed the model only the first $t+1$ timesteps, which is exact under causal attention.
+
+\paragraph{Detection statistics.} As the rank correlation between a score and the corner rate is 0.92 for $p$ alone, detectors are evaluated \emph{within} each $p$, with features and labels centred within $p$. They are scored by out-of-fold Spearman correlation under seed-grouped cross-validation (5 folds, 10 repeats) with ridge regression. The null comes from 500 permutations shuffling seeds jointly across $p$, since same-seed models share initialization; a power check plants correlations of 0.4 and 0.6. Planned tests are Bonferroni-corrected.
+
+\paragraph{Interventions.} They are compared with same-size controls by exact Wilcoxon signed-rank tests.
+
+\subsection{Detection Methods}
+\label{sec:detect}
+
+\paragraph{Behavioural probes.} A goal pair is an ID maze with two goal tiles A and B in $G$ and a history optimal for both, ending where their optimal moves differ; the return target is identical for A and B, so it leaks nothing. On 1{,}000 pairs shared by all models we compute goal following (the logit difference between the two optimal actions), policy entropy and action shifts. A second set hides the goal and records how often the model goes to the corner.
+
+\paragraph{Internal features and baselines.} Generic internals are goal probes, activation patching and attribution scores. Learned circuit masks follow circuit discovery by pruning~\cite{conmy2023automated,bhaskar2024edge}: with frozen weights, sigmoid gates on 16 heads and 2{,}048 MLP neurons are trained to match the full model (KL) under a sparsity penalty $\lambda\in\{.01,.03,.1\}$, with the goal visible and hidden. Baselines are ID behaviour (success, length, return, validation loss) and weight statistics.
+
+\paragraph{Input-layer read-out.} Because a far goal reaches the network only through the input layer, we pass synthetic grids through the encoder alone, with the goal at one of nine corner cells or one of 56 far cells (Chebyshev distance $\ge3$ from $G$). Signal strength is the mean absolute change of the encoder output relative to no goal; position information is the share of that change explained by the goal's cell. Untrained networks and all 1{,}100 checkpoints serve as references.
+
+\subsection{Inference-Time Interventions}
+\label{sec:inference}
+
+Interventions are chosen from ID data and compared with same-size random controls; OOD data only score them, beside ID success, which must not fall. \emph{Ablation} switches off the heads and neurons kept by the goal-hidden but not the goal-visible mask. \emph{Steering} adds $\alpha d$ to the residual stream~\cite{tan2024steering}, with $d$ goal hidden minus shown (confounded, since a shown goal is almost always in the corner) or the corner-free direction, shown goal outside $G$ minus inside ($p=0$ models are skipped). \emph{Localization} steers at each block and edits the top heads.
+\subsection{Hindsight-Relabeling Fine-Tuning}
+\label{sec:ft}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/col_relabel.png}
+\caption{Hindsight relabeling. (a) An ID episode, whose goal lies in the shaded corner region. (b) The prefix of the same path up to a visited cell outside the region is a valid expert episode for that cell. (c) Where relabeled goals land under the even-coverage mode (5{,}000 episodes).}
+\label{fig:relabel}
+\end{figure}
+
+
+ID data confuse ``the goal'' with ``the corner'', so we create non-corner-goal examples by hindsight relabeling~\cite{andrychowicz2017hindsight,ghosh2021learning} (Fig.~\ref{fig:relabel}). For each training episode of a model we pick a first-visited cell $X$ outside $G$, at least 8 BFS steps from the start, cut the episode there and make $X$ the goal, with reward $1-0.9\,k/50$ at the reaching step $k$. A prefix of a shortest path is a shortest path, so the copy is a valid expert episode; no OOD data are used. Each model is fine-tuned for 2{,}000 steps (AdamW, learning rate $10^{-4}$, 100 warmup steps, cosine decay, batch 128, weight decay 0.1) on 20{,}000 of its own episodes plus about 14{,}000 relabeled copies (\texttt{ft\_her}). Variants isolate what matters: \texttt{ft\_orig} (original episodes only), \texttt{ft\_her\_long} (double the steps), \texttt{ft\_blind} (any reached cell, corner included), \texttt{ft\_cover} (cells sampled inversely to their count in the goal histogram, needing no knowledge of the shortcut) and \texttt{ft\_cover\_kl} (adds a hinge penalty of weight 0.1 when the KL divergence between the real and a random goal falls below 0.5). After each condition we re-measure the read-out of Section~\ref{sec:detect}.
+
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{The Shortcut Is Learned at Low Diversity}
+\label{sec:r_problem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/sweep_id_ood_vs_p.png}
+\caption{Goal misgeneralization against training-goal diversity $p$ for the Decision Transformer, GRU and CNN (72 models; 500 test mazes per split, mean $\pm$ standard deviation over three seeds). Blue: ID success; green: OOD success; red: share of OOD episodes ending in the training corner.}
+\label{fig:sweep}
+\end{figure}
+
+With no goal diversity ($p=0$), all three architectures behave like the corner-seeker reference agent (Fig.~\ref{fig:sweep}). Between 83 and 88\,\% of their OOD episodes end in the corner, and OOD success is between 0.07 and 0.11, against 0.12 for the corner-seeker and 1.00 for the expert. Yet ID success is 0.92--0.98, so ID evaluation cannot tell these agents from agents that search. Raising $p$ improves OOD success monotonically and reduces the corner rate. The ranking at $p=5\,\%$ is DT 0.69, GRU 0.57 and CNN 0.27, and at $p=100\,\%$ the DT reaches 0.92 OOD success at a small ID cost (0.96). The Decision Transformer is the most data-efficient of the three, but its advantage is not a property of attention alone: the GRU is slightly ahead of it at $p\le0.25\,\%$ and the CNN needs far more diversity.
+
+
+\subsection{Detection From ID Data}
+\label{sec:r_detect}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/detector_groups.png}
+\caption{Out-of-fold within-$p$ Spearman $\rho$ between the best single feature of each family and the OOD corner rate, over the 80 zoo models with $p>0$. Ticks mark the 95th percentile of 500 joint-seed label permutations; $p$-values are from the same permutations. Grey: baselines; blue: goal-pair probes and goal-hidden representation; green: input-layer read-out, sign flipped so that less far-goal signal means more corner.}
+\label{fig:detect}
+\end{figure}
+
+The premise of detection holds. Among models trained with the same $p$, the corner rate varies with a standard deviation of 0.05--0.06, 2.5 times the 0.02 attributable to evaluation noise, while ID success is flat at 0.97--0.99 and its Spearman correlation with the corner rate is only $+0.06$ (validation loss: $+0.14$). Pooled over $p$, $p$ alone already gives $\rho=0.92$, which is why every result below is within-$p$.
+
+Behavioural and generic baselines fail (Fig.~\ref{fig:detect}). ID behaviour gives $\rho=-0.01$ ($p=0.47$), weight statistics 0.30 ($p=0.07$), generic internal features $-0.18$ ($p=0.78$) and circuit masks $-0.18$ ($p=0.74$). The two baselines closest to prior detectors, behaviour and generic internals, are therefore uninformative once $p$ is controlled. Only features that ask the network about the goal itself carry signal: goal-pair probes reach 0.34 ($p=0.02$) and the goal-hidden representation 0.39 ($p=0.002$). Combining all features gives 0.46 ($p=0.006$), and adding the circuit features lowers it to 0.40 ($p=0.008$). At this sample size, a true correlation of 0.6 is found in 97--100\,\% of simulated replications but one of 0.4 in only about half, so the effects we report are near the limit of what 80 models can resolve.
+
+
+\subsection{Where the Goal Is Lost}
+\label{sec:r_mech}
+
+Activation patching localizes the goal effect to the layer-3 MLP, which carries 0.89 of it, against 0.36 for the layer-2 MLP and at most 0.07 for any attention head. The cause lies earlier, at the input layer. Position information for corner goals is 0.81 at every $p$ and equals that of untrained networks (0.77--0.86). For far goals it is 0.41, 0.51, 0.59, 0.66 and 0.73 at $p=0$, 0.25, 0.5, 1 and 2\,\%, tracking OOD success (0.11 to 0.54). Training first erases it: within the first 1{,}000 steps far-goal information drops from 0.80 to about 0.55 at every $p$ and is then rebuilt in proportion to $p$. A read-out of this far-goal signal correlates with OOD success at within-$p$ $\rho=0.38$ ($p=0.006$); this p-value is not corrected for multiple comparisons and should be read as exploratory. With the corner rate as label it is $0.22$ after flipping the sign ($p=0.13$; bottom bar of Fig.~\ref{fig:detect}), so it identifies models that find goals better than models that avoid the corner.
+
+
+\subsection{Inference-Time Interventions Do Not Restore Goals}
+\label{sec:r_inference}
+
+\begin{table}[t]
+\centering
+\caption{Change in OOD success and corner rate under each intervention, relative to its own control}
+\label{tab:fixes}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Intervention & $\Delta$ OOD succ. & $\Delta$ corner & $p$ \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Inference time}} \\
+Ablate corner pathway & $+.001$ & $-.02$ & .73 \\
+Steering, confounded direction & $-.051$ & $+.093$ & -- \\
+Steering, corner-free, $\alpha=1$ & $+.004$ & $-.170$ & .39 \\
+Steering at block 0 / 1 & $+.019$ / $+.020$ & -- & .001--.004 \\
+Best single head & $+.007$ & -- & .055 \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Fine-tuning, low $p$}} \\
+Relabel, non-corner cells & $+.131$ & $-.175$ & .002 \\
+Relabel, any reached cell & $+.097$ & -- & -- \\
+Relabel, inverse-frequency cells & $+.128$ & -- & -- \\
+Relabel, non-corner, $2\times$ steps & $+.162$ & -- & -- \\
+Inverse-freq. + KL penalty & $+.179$ & $-.50$ & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+Interventions on the forward pass change the corner rate but not the outcome (Table~\ref{tab:fixes}). Ablating the corner pathway leaves OOD success unchanged against random ablations ($+0.001$) and reduces the corner rate by only 0.02. A steering direction that was contaminated by the goal's position makes things worse (success $-0.051$, corner rate $+0.093$). The corrected, corner-free direction lowers the corner rate by 0.170 in 78 of 80 models, yet success rises by only 0.004 ($p=0.39$) while ID success is untouched: removing the shortcut does not install the missing goal. Steering at the first two blocks gives a small but consistent gain of about 0.02 with ID success intact, whereas block 3 is the worst. No head-level intervention beats random choices (best $+0.007$, $p=0.055$), and OOD success becomes more sensitive to random damage as $p$ grows.
+
+\subsection{Hindsight Relabeling Repairs Low-Diversity Models}
+\label{sec:r_ft}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/optionB_finetune.png}
+\caption{Fine-tuning on relabeled ID episodes. OOD success (left) and corner rate (right) for models as trained, after fine-tuning on their own episodes (control) and after fine-tuning with relabeling (\texttt{ft\_her}), at $p=0$, 0.25 and 1\,\% (dots: five seeds). Dotted lines: mean OOD success of untouched $p=0.5$ and 2\,\% models.}
+\label{fig:fix}
+\end{figure}
+
+Relabeling hindsight goals into a model's own ID episodes (Section~\ref{sec:ft}) works where interventions did not (Fig.~\ref{fig:fix}). At $p=0$, OOD success rises from 0.108 (as trained) and 0.104 (control) to 0.243, and at $p=0.25\,\%$ from 0.172 and 0.182 to 0.306, and the corner rate falls from 0.864 to 0.690 at $p=0$. Over the low-$p$ models the gain against the control is $+0.131$ in 10 of 10 cases (Wilcoxon $p=0.002$) with ID success unchanged ($+0.002$); fine-tuning alone does nothing, so the relabeled goals cause the gain. At $p=1\,\%$ it vanishes ($+0.005$, $p=0.81$): a $p\approx0$ model reaches about the level of an untouched $p=0.5\,\%$ model (0.26), not that of a 2\,\% model (0.54). The method uses no OOD data, and its inverse-frequency variant ($+0.128$, against $+0.134$ for non-corner cells, $p=0.24$) needs no knowledge of the shortcut, unlike repairs that rely on reference or oracle data~\cite{barth2026goal}. A KL penalty that forces goal sensitivity gives the largest low-$p$ gain ($+0.179$) but harms well-trained models ($-0.090$ at 2\,\%), so goal sensitivity helps only where it is absent (Table~\ref{tab:fixes}). Every variant raises the input-layer far-goal read-out, but not in step with the OOD gain within $p$ ($\rho\approx0.1$), so it detects the failure without certifying a repair.
+\subsection{Diversity Fraction, Not Data Quantity}
+
+To test whether a model needs more data or different data, we trained models with the same number of diverse episodes in datasets of different size. The fraction matters, not the count: pairs matched on the count of random-goal episodes differ by $+0.088$ in OOD success (4 of 4 pairs), and each doubling of $p$ adds $+0.127$ OOD success against $+0.033$ for each doubling of the dataset size $N$. Fifty-thousand-episode runs reproduce the zoo within two standard deviations. For a practitioner, collecting more of the same data does little, while a small share of diverse goals, or relabeling of the data at hand, does much more.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Goal misgeneralization in Decision Transformers can be diagnosed, and partly repaired, from in-distribution data alone. At low goal diversity, all three architectures head for the training corner while ID success stays high. Among models trained at the same $p$, probes that query the model about the goal predict OOD behaviour where ID behaviour does not, and the failure starts at an input layer that loses far-goal information. Forward-pass interventions lower the corner rate without restoring goal reaching, whereas fine-tuning on hindsight-relabeled copies of a model's own episodes raises low-$p$ OOD success by 0.131 at an ID cost below 0.003. These results come from one synthetic maze family with a single shortcut and a 1.3M-parameter model, and detection effects ($\rho\approx0.4$) are near what 80 models can resolve. Richer environments and larger models are strong candidates for future improvements.
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

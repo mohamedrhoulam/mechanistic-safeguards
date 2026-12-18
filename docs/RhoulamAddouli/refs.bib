@@ -1,0 +1,477 @@
+% refs.bib -- papers only (conference, journal, workshop, preprint); no web pages or blog posts.
+% Every entry has an `annote` field: key finding, why it matters to us, and how deeply it was read.
+% IEEEtran ignores `annote` (it would print `note`), so the annotations never reach the PDF.
+% Reading depth: FULL = methods/results read (Barth 2026 PDF; Langosco, Sadek, Trinh via a fetch tool's account of the full text);
+%                ABSTRACT = abstract/landing page/arXiv record only. Check exact numbers before reusing them.
+% Citation keys follow the in-text format (first author, keyword, year): surname + year + keyword.
+
+% ---------- A. Goal misgeneralization: definition, theory, evidence ----------
+
+@inproceedings{langosco2022goal,
+  author = {Langosco, Lauro and Koch, Jack and Sharkey, Lee and Pfau, Jacob and Orseau, Laurent and Krueger, David},
+  title = {Goal misgeneralization in deep reinforcement learning},
+  booktitle = {Proc. 39th Int. Conf. Mach. Learn. (ICML)},
+  series = {PMLR},
+  volume = {162},
+  year = {2022},
+  eprint = {2105.14111},
+  archiveprefix = {arXiv},
+  annote = {READ: FULL (via fetch account). KEY POINT: defines goal misgeneralization (agent keeps its capabilities out of distribution but pursues a proxy) and shows it in CoinRun and Procgen Maze with PPO agents. Sweeps the share of training levels with a randomized goal: in CoinRun, misgeneralization is greatly improved at 2 percent random-coin levels; in the Maze the agent keeps using location until the randomized region is large. WHY IT MATTERS: the problem definition and the origin of our maze setting; our diversity knob p mirrors their sweep (but theirs is online RL, ours is offline imitation).}
+}
+
+@misc{shah2022correct,
+  author = {Shah, Rohin and Varma, Vikrant and Kumar, Ramana and Phuong, Mary and Krakovna, Victoria and Uesato, Jonathan and Kenton, Zac},
+  title = {Goal misgeneralization: Why correct specifications aren't enough for correct goals},
+  howpublished = {arXiv preprint arXiv:2210.01790},
+  year = {2022},
+  eprint = {2210.01790},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: goal misgeneralization can occur even when the reward specification is correct, shown across several domains. WHY IT MATTERS: motivation that fixing the reward does not remove the problem, so detection and repair are needed.}
+}
+
+@misc{hubinger2019learned,
+  author = {Hubinger, Evan and van Merwijk, Chris and Mikulik, Vladimir and Skalse, Joar and Garrabrant, Scott},
+  title = {Risks from learned optimization in advanced machine learning systems},
+  howpublished = {arXiv preprint arXiv:1906.01820},
+  year = {2019},
+  eprint = {1906.01820},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: introduces pseudo-alignment, a learned model that looks aligned on the training distribution but is not robustly so. WHY IT MATTERS: theoretical framing for why training-distribution behaviour cannot certify the goal.}
+}
+
+@inproceedings{sadek2025minimax,
+  author = {{Abdel Sadek}, Karim and Farrugia-Roberts, Matthew and Anwar, Usman and Erlebach, Hannah and {Schroeder de Witt}, Christian and Krueger, David and Dennis, Michael},
+  title = {Mitigating goal misgeneralization via minimax regret},
+  booktitle = {Reinforcement Learning Conf. (RLC)},
+  year = {2025},
+  eprint = {2507.03068},
+  archiveprefix = {arXiv},
+  annote = {READ: FULL (via fetch account of the sweep, setup and results sections). KEY POINT: theory plus an empirical sweep of the share of distinguishing levels (1e-5 to 1e-1, plus 0 and 1) in three gridworlds with PPO. Domain randomization misgeneralizes until about 10 percent in Cheese in the Corner and Keys and Chests but is robust from about 1 percent in Cheese on a Dish; regret-based environment design (ACCEL with oracle-latest) is robust at every positive share tested. Return values are only in figures. WHY IT MATTERS: closest published sweep to our p-sweep and the best qualitative contrast for the diversity knob; their fix needs control of the training distribution, ours does not.}
+}
+
+@inproceedings{ramanauskas2023colour,
+  author = {Ramanauskas, Karolis and {\c{S}}im{\c{s}}ek, {\"O}zg{\"u}r},
+  title = {Colour versus shape goal misgeneralization in reinforcement learning: A case study},
+  booktitle = {NeurIPS 2023 Workshop on Attributing Model Behavior at Scale (ATTRIB)},
+  year = {2023},
+  eprint = {2312.03762},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: in a simplified 5x5 Procgen Maze, with over 1,000 agents trained, a colour-channel detector explains the colour-over-shape preference, and the random seed changes which cue an agent learns. WHY IT MATTERS: supports studying a population of models (our 100-DT zoo) rather than single agents.}
+}
+
+@inproceedings{jucys2024vpt,
+  author = {Jucys, Karolis and Adamopoulos, George and Hamidi, Mehrab and Milani, Stephanie and Samsami, Mohammad Reza and Zholus, Artem and Joseph, Sonia and Richards, Blake and Rish, Irina and {\c{S}}im{\c{s}}ek, {\"O}zg{\"u}r},
+  title = {Interpretability in action: Exploratory analysis of {VPT}, a {Minecraft} agent},
+  booktitle = {ICML 2024 Mechanistic Interpretability Workshop},
+  year = {2024},
+  eprint = {2407.12161},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: interventions on the VPT Minecraft agent reveal a goal-misgeneralization case (villager versus tree). WHY IT MATTERS: shows the failure in a large sequence-model agent, not only small CNN policies.}
+}
+
+@inproceedings{trinh2024mentor,
+  author = {Trinh, Tu and Danesh, Mohamad H. and Khanh, Nguyen X. and Plaut, Benjamin},
+  title = {Getting by goal misgeneralization with a little help from a mentor},
+  booktitle = {NeurIPS 2024 Workshop on Towards Safe and Trustworthy Agents (SATA)},
+  year = {2024},
+  eprint = {2410.21052},
+  archiveprefix = {arXiv},
+  annote = {READ: FULL (via fetch account of the PDF). KEY POINT: CoinRun with PPO, 1,000 seeds; compares triggers for asking a mentor for help. All action-based triggers (max probability, max logit, entropy) beat the no-help baseline with no significant differences; a latent-space Deep-SVDD anomaly detector gives a clear benefit while the raw-input one barely beats action-based triggers; a random baseline beats action-based and about matches observation-based triggers; internal-state triggers mostly fire after the mistake and the agent's internal state does not seem to represent the coin. WHY IT MATTERS: the closest prior work on detecting goal misgeneralization from agent signals; its detectors are cheap baselines to run on our zoo.}
+}
+
+@misc{barth2026goal,
+  author = {Barth, Julia and Sommer, Armin and Thaman, Kunvar and Schilling, Jannik},
+  title = {What happens to the goal? Distinct failures of policy alignment in goal misgeneralization},
+  howpublished = {arXiv preprint arXiv:2610.19731},
+  year = {2026},
+  eprint = {2610.19731},
+  archiveprefix = {arXiv},
+  annote = {READ: FULL for setup, probing, steering and rewiring sections (PDF); appendices not read. KEY POINT: eight visual navigation and manipulation tasks, three misgeneralized (GM) and three generalized (Non-GM) agents each. The goal is lost at one of three depths (not read, read but not followed, followed but outcompeted). Steering raises goal reach from 16.0 to 95.3 percent only in Attribute Maze; rewiring (retraining the last layers) raises it from 31.6 to 84.3 percent where the goal is read but not followed. In Maze the cheese edit barely moves the policy (KL ratio 0.009) and neither steering nor rewiring works. Caveats: three seeds; rewiring needs oracle or Non-GM cloning targets; linear decodability is not use. WHY IT MATTERS: closest recent competitor on mechanism; its Maze finding parallels our input-layer finding, but its repairs need reference data while ours uses in-distribution data only. Preprint: re-check our novelty claims against it.}
+}
+
+% ---------- B. Interpretability and mitigation of goal-misgeneralizing agents ----------
+
+@misc{mini2023maze,
+  author = {Mini, Ulisse and Grietzer, Peli and Sharma, Mrinank and Meek, Austin and MacDiarmid, Monte and Turner, Alexander Matt},
+  title = {Understanding and controlling a maze-solving policy network},
+  howpublished = {arXiv preprint arXiv:2310.08043},
+  year = {2023},
+  eprint = {2310.08043},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT plus an earlier summary. KEY POINT: one pretrained Procgen maze policy (cheese in the upper-right 5x5 region in training). Three behavioural features predict cheese versus top-right at 82.4 percent against a 71.4 percent majority baseline (84.1 percent with six features); subtracting a cheese vector reduces cheese-seeking and adding a top-right vector attracts the policy. WHY IT MATTERS: source of our steering baseline and a precedent for behavioural probes; single-network study.}
+}
+
+@misc{trim2024mechanistic,
+  author = {Trim, Tristan and Grayston, Triston},
+  title = {Mechanistic interpretability of reinforcement learning agents},
+  howpublished = {arXiv preprint arXiv:2411.00867},
+  year = {2024},
+  eprint = {2411.00867},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: tools for interactive layer exploration applied to Procgen maze networks; observes a top-right bias. WHY IT MATTERS: descriptive precedent for interpreting goal-misgeneralizing maze agents.}
+}
+
+@misc{naitelbarj2024llm,
+  author = {{Nait El Barj}, Houda and Sautory, Th{\'e}ophile},
+  title = {Reinforcement learning from {LLM} feedback to counteract goal misgeneralization},
+  howpublished = {arXiv preprint arXiv:2401.07181},
+  year = {2024},
+  eprint = {2401.07181},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: uses LLM feedback during training to counteract goal misgeneralization. WHY IT MATTERS: example of the training-time mitigation family, which acts before deployment rather than repairing a trained model.}
+}
+
+% ---------- C. Causal confusion, shortcuts and offline RL / Decision Transformers ----------
+
+@inproceedings{dehaan2019causal,
+  author = {de Haan, Pim and Jayaraman, Dinesh and Levine, Sergey},
+  title = {Causal confusion in imitation learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2019},
+  eprint = {1905.11979},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: behavioural cloning can latch onto features that are correlated with, but do not cause, expert actions, so more information can yield worse policies under shift. WHY IT MATTERS: imitation-learning root of the shortcut that our DTs, trained by imitation, can pick up.}
+}
+
+@inproceedings{wen2020copycat,
+  author = {Wen, Chuan and Lin, Jierui and Darrell, Trevor and Jayaraman, Dinesh and Gao, Yang},
+  title = {Fighting copycat agents in behavioral cloning from observation histories},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2020},
+  eprint = {2010.14876},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: behavioural cloning from observation histories can copy the previous action instead of using the state (copycat shortcut). WHY IT MATTERS: another documented imitation shortcut relevant to sequence models that see past tokens.}
+}
+
+@inproceedings{gupta2024active,
+  author = {Gupta, Gunshi and Rudner, Tim G. J. and McAllister, Rowan Thomas and Gaidon, Adrien and Gal, Yarin},
+  title = {Can active sampling reduce causal confusion in offline reinforcement learning?},
+  booktitle = {Proc. Conf. Causal Learning and Reasoning (CLeaR)},
+  year = {2024},
+  eprint = {2312.17168},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: studies causal confusion in offline RL and tests active sampling of data as a remedy. WHY IT MATTERS: offline-RL precedent for repairing shortcuts by changing which data the model sees; whether the spurious feature must be known was not checked.}
+}
+
+@inproceedings{wang2026cset,
+  author = {Wang, Siyu and Chen, Xiaocong and Gong, Mingming and Li, Yong and Sheng, Quan Z. and Yao, Lina},
+  title = {Reward-preserving counterfactual state editing for offline reinforcement learning},
+  booktitle = {Proc. 43rd Int. Conf. Mach. Learn. (ICML)},
+  series = {PMLR},
+  volume = {306},
+  pages = {125273--125296},
+  year = {2026},
+  url = {https://proceedings.mlr.press/v306/wang26s.html},
+  annote = {READ: ABSTRACT (PMLR page); no arXiv record or DOI found. KEY POINT: Decision Transformer and similar sequence models often latch onto spurious correlations; proposes CSET (Counterfactual State Editing Transformer) for strictly offline RL without modelling transition dynamics; evaluated with injected distractors on D4RL, AntMaze and a recommendation task. WHY IT MATTERS: the only DT-family causal-confusion method found; the method to read and possibly adapt as a baseline.}
+}
+
+@inproceedings{brandfonbrener2022return,
+  author = {Brandfonbrener, David and Bietti, Alberto and Buckman, Jacob and Laroche, Romain and Bruna, Joan},
+  title = {When does return-conditioned supervised learning work for offline reinforcement learning?},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2022},
+  eprint = {2206.01079},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: return-conditioned supervised learning (the family Decision Transformer belongs to) recovers a good policy only under strong assumptions about the data and environment. WHY IT MATTERS: grounds our observation that the return target, not the weights, caused our pilot ID failure.}
+}
+
+@inproceedings{chen2021decision,
+  author = {Chen, Lili and Lu, Kevin and Rajeswaran, Aravind and Lee, Kimin and Grover, Aditya and Laskin, Michael and Abbeel, Pieter and Srinivas, Aravind and Mordatch, Igor},
+  title = {Decision {Transformer}: Reinforcement learning via sequence modeling},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2021},
+  eprint = {2106.01345},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: casts offline RL as return-conditioned sequence modelling with a causally masked transformer over (return, state, action) tokens. WHY IT MATTERS: the architecture we study.}
+}
+
+@inproceedings{janner2021trajectory,
+  author = {Janner, Michael and Li, Qiyang and Levine, Sergey},
+  title = {Offline reinforcement learning as one big sequence modeling problem},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2021},
+  eprint = {2106.02039},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: Trajectory Transformer, offline RL as sequence modelling with beam-search planning. WHY IT MATTERS: companion to Decision Transformer, for the sequence-model-as-agent background.}
+}
+
+@inproceedings{furuta2022generalized,
+  author = {Furuta, Hiroki and Matsuo, Yutaka and Gu, Shixiang Shane},
+  title = {Generalized decision transformer for offline hindsight information matching},
+  booktitle = {Int. Conf. Learn. Represent. (ICLR)},
+  year = {2022},
+  eprint = {2111.10364},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: generalizes return conditioning to hindsight information matching, with Decision-Transformer-style models conditioned on other hindsight statistics. WHY IT MATTERS: DT-family precedent for hindsight conditioning, which our relabeling fix builds on.}
+}
+
+% ---------- D. Hindsight relabeling and goal-conditioned learning ----------
+
+@inproceedings{andrychowicz2017hindsight,
+  author = {Andrychowicz, Marcin and Wolski, Filip and Ray, Alex and Schneider, Jonas and Fong, Rachel and Welinder, Peter and McGrew, Bob and Tobin, Josh and Abbeel, Pieter and Zaremba, Wojciech},
+  title = {Hindsight experience replay},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2017},
+  eprint = {1707.01495},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: relabels failed trajectories with the goal they actually reached so that every episode becomes useful training signal. WHY IT MATTERS: origin of the relabeling idea behind our repair.}
+}
+
+@inproceedings{ghosh2021learning,
+  author = {Ghosh, Dibya and Gupta, Abhishek and Reddy, Ashwin and Fu, Justin and Devin, Coline and Eysenbach, Benjamin and Levine, Sergey},
+  title = {Learning to reach goals via iterated supervised learning},
+  booktitle = {Int. Conf. Learn. Represent. (ICLR)},
+  year = {2021},
+  eprint = {1912.06088},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: goal-conditioned supervised learning (GCSL) iteratively relabels trajectories with achieved goals and trains by supervised learning. WHY IT MATTERS: supervised relabeling recipe closest to our fine-tuning on relabeled episodes.}
+}
+
+@misc{zhang2022hindsight,
+  author = {Zhang, Lunjun and Stadie, Bradly C.},
+  title = {Understanding hindsight goal relabeling from a divergence minimization perspective},
+  howpublished = {arXiv preprint arXiv:2209.13046},
+  year = {2022},
+  eprint = {2209.13046},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: analyses hindsight goal relabeling as divergence minimization. WHY IT MATTERS: theoretical support for why relabeling toward rarely visited goals can change what a policy learns.}
+}
+
+@inproceedings{yang2023unseen,
+  author = {Yang, Rui and Lin, Yong and Ma, Xiaoteng and Hu, Hao and Zhang, Chongjie and Zhang, Tong},
+  title = {What is essential for unseen goal generalization of offline goal-conditioned {RL}?},
+  booktitle = {Proc. 40th Int. Conf. Mach. Learn. (ICML)},
+  year = {2023},
+  eprint = {2305.18882},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT plus figures from an earlier search (GCSL 28.8 percent OOD success versus 21.7 percent for behavioural cloning; verify before quoting). KEY POINT: studies what makes offline goal-conditioned RL generalize to unseen goals. WHY IT MATTERS: out-of-distribution goal generalization from offline data, the closest offline baseline setting for our relabeling fix.}
+}
+
+@inproceedings{li2026hindsight,
+  author = {Li, Kevin and Zitnik, Marinka},
+  title = {Hindsight relabeling is all you need for reach-avoid learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2026},
+  eprint = {2505.19337},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: a Decision-Transformer-based approach that uses hindsight relabeling of goal and avoid-region data and generalizes zero-shot to out-of-distribution avoid regions. WHY IT MATTERS: the nearest DT plus relabeling precedent for OOD generalization.}
+}
+
+% ---------- E. Predicting OOD behaviour from in-distribution information ----------
+
+@inproceedings{miller2021accuracy,
+  author = {Miller, John and Taori, Rohan and Raghunathan, Aditi and Sagawa, Shiori and Koh, Pang Wei and Shankar, Vaishaal and Liang, Percy and Carmon, Yair and Schmidt, Ludwig},
+  title = {Accuracy on the line: On the strong correlation between out-of-distribution and in-distribution generalization},
+  booktitle = {Proc. 38th Int. Conf. Mach. Learn. (ICML)},
+  year = {2021},
+  eprint = {2107.04649},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: OOD accuracy is strongly correlated with ID accuracy across many shifts, but the relation weakens under some shifts. WHY IT MATTERS: explains why ID success is a poor detector inside a fixed training recipe (our within-p evaluation) and why pooled correlations just read the training diversity.}
+}
+
+@inproceedings{baek2022agreement,
+  author = {Baek, Christina and Jiang, Yiding and Raghunathan, Aditi and Kolter, Zico},
+  title = {Agreement-on-the-line: Predicting the performance of neural networks under distribution shift},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2022},
+  eprint = {2206.13089},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: predicts OOD accuracy from agreement between pairs of models on unlabeled shifted data. WHY IT MATTERS: needs OOD inputs, so an upper reference rather than a fair ID-only baseline.}
+}
+
+@misc{unterthiner2020predicting,
+  author = {Unterthiner, Thomas and Keysers, Daniel and Gelly, Sylvain and Bousquet, Olivier and Tolstikhin, Ilya},
+  title = {Predicting neural network accuracy from weights},
+  howpublished = {arXiv preprint arXiv:2002.11448},
+  year = {2020},
+  eprint = {2002.11448},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: builds a zoo of about 80k small CNNs and predicts test accuracy from weight statistics. WHY IT MATTERS: the model-zoo idea we borrow; we found no weight signal for the goal, so it serves as a negative baseline.}
+}
+
+@inproceedings{schurholt2021hyper,
+  author = {Sch{\"u}rholt, Konstantin and Kostadinov, Dimche and Borth, Damian},
+  title = {Hyper-representations: Self-supervised representation learning on neural network weights for model characteristic prediction},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2021},
+  eprint = {2110.15288},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: learns self-supervised representations of model weights from a zoo and predicts model properties. WHY IT MATTERS: candidate learned-weights baseline for predicting which models misgeneralize.}
+}
+
+@inproceedings{chou2026geometry,
+  author = {Chou, Chi-Ning and Kirsanov, Artem and Yang, Yao-Yuan and Chung, SueYeon},
+  title = {Diagnosing generalization failures from representational geometry markers},
+  booktitle = {Int. Conf. Learn. Represent. (ICLR)},
+  year = {2026},
+  eprint = {2603.01879},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT and introduction (PDF). KEY POINT: in image classification, reductions in effective dimensionality and utility of ID object manifolds predict poor OOD generalization across architectures, optimizers and datasets, and predict transfer to OOD data better than ID accuracy. No numbers recorded. WHY IT MATTERS: the best ready-made ID-only predictor to adapt as a baseline for our detection task; it targets classifiers, so the adaptation must be stated.}
+}
+
+@inproceedings{huang2025internal,
+  author = {Huang, Jing and Tao, Junyi and Icard, Thomas and Yang, Diyi and Potts, Christopher},
+  title = {Internal causal mechanisms robustly predict language model out-of-distribution behaviors},
+  booktitle = {Proc. 42nd Int. Conf. Mach. Learn. (ICML)},
+  year = {2025},
+  eprint = {2505.11770},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: internal causal mechanisms (counterfactual simulation, value probing) predict language-model correctness on OOD inputs with high AUC-ROC on ID data. Whether the predictor is trained ID-only was not stated on the page read. WHY IT MATTERS: mechanism-derived read-outs as OOD predictors, the same idea as our mechanism-based detection, in language models.}
+}
+
+@inproceedings{zheng2025shortcutprobe,
+  author = {Zheng, Guangtao and Ye, Wenqian and Zhang, Aidong},
+  title = {{ShortcutProbe}: Probing prediction shortcuts for learning robust models},
+  booktitle = {Proc. Int. Joint Conf. Artif. Intell. (IJCAI)},
+  year = {2025},
+  doi = {10.24963/ijcai.2025/795},
+  eprint = {2505.13910},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: post hoc detection and mitigation of prediction shortcuts without group labels, by probing a trained model's latent space. What data the probe needs was not stated on the page read. WHY IT MATTERS: shortcut detection and retraining without annotations in classification, to contrast with ID-only detection in agents.}
+}
+
+% ---------- F. Spurious-correlation repair and activation editing ----------
+
+@inproceedings{kirichenko2023last,
+  author = {Kirichenko, Polina and Izmailov, Pavel and Wilson, Andrew Gordon},
+  title = {Last layer re-training is sufficient for robustness to spurious correlations},
+  booktitle = {Int. Conf. Learn. Represent. (ICLR)},
+  year = {2023},
+  eprint = {2204.02937},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: retraining only the last layer on a small group-balanced set restores robustness to spurious correlations. WHY IT MATTERS: oracle-ceiling baseline for our repair (needs data that breaks the shortcut, which our setting does not assume).}
+}
+
+@inproceedings{liu2021just,
+  author = {Liu, Evan Zheran and Haghgoo, Behzad and Chen, Annie S. and Raghunathan, Aditi and Koh, Pang Wei and Sagawa, Shiori and Liang, Percy and Finn, Chelsea},
+  title = {Just train twice: Improving group robustness without training group information},
+  booktitle = {Proc. 38th Int. Conf. Mach. Learn. (ICML)},
+  year = {2021},
+  eprint = {2107.09044},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: trains a model, then upweights its training errors and trains again to improve worst-group accuracy. WHY IT MATTERS: baseline family that relies on ID errors; our zoo has near-zero ID error, so it is not expected to trigger (our inference).}
+}
+
+@misc{tan2024steering,
+  author = {Tan, Daniel and Chanin, David and Lynch, Aengus and Kanoulas, Dimitrios and Paige, Brooks and Garriga-Alonso, Adri{\`a} and Kirk, Robert},
+  title = {Analyzing the generalization and reliability of steering vectors},
+  howpublished = {arXiv preprint arXiv:2407.12404},
+  year = {2024},
+  eprint = {2407.12404},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: steering vectors have substantial limitations in and out of distribution. WHY IT MATTERS: supports our finding that inference-time steering removes corner-seeking but does not restore goal-seeking.}
+}
+
+@inproceedings{marks2025sparse,
+  author = {Marks, Samuel and Rager, Can and Michaud, Eric J. and Belinkov, Yonatan and Bau, David and Mueller, Aaron},
+  title = {Sparse feature circuits: Discovering and editing interpretable causal graphs in language models},
+  booktitle = {Int. Conf. Learn. Represent. (ICLR)},
+  year = {2025},
+  eprint = {2403.19647},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: discovers sparse feature circuits and ablates features judged task-irrelevant to remove an unintended signal (SHIFT) without knowing it in advance. WHY IT MATTERS: closest interpretability-based generalization fix; needs a human to judge features.}
+}
+
+% ---------- G. Circuit discovery and maze / planning interpretability ----------
+
+@inproceedings{conmy2023automated,
+  author = {Conmy, Arthur and Mavor-Parker, Augustine N. and Lynch, Aengus and Heimersheim, Stefan and Garriga-Alonso, Adri{\`a}},
+  title = {Towards automated circuit discovery for mechanistic interpretability},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2023},
+  eprint = {2304.14997},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: ACDC automates finding the subgraph of a network that implements a behaviour. WHY IT MATTERS: the circuit-discovery method family behind our circuit-mask analysis (which showed no signal for the goal).}
+}
+
+@inproceedings{bhaskar2024edge,
+  author = {Bhaskar, Adithya and Wettig, Alexander and Friedman, Dan and Chen, Danqi},
+  title = {Finding transformer circuits with edge pruning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2024},
+  eprint = {2406.16778},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: gradient-based edge pruning finds circuits more efficiently than search-based methods. WHY IT MATTERS: scalable circuit discovery alternative for transformers.}
+}
+
+@inproceedings{ivanitskiy2023linearly,
+  author = {Ivanitskiy, Michael Igorevich and Spies, Alex F. and R{\"a}uker, Tilman and Corlouer, Guillaume and Mathwin, Chris and Quirke, Lucia and Rager, Can and Shah, Rusheb and Valentine, Dan and {Diniz Behn}, Cecilia and Inoue, Katsumi and {Wu Fung}, Samy},
+  title = {Linearly structured world representations in maze-solving transformers},
+  booktitle = {Proc. UniReps Workshop at NeurIPS 2023, PMLR 243},
+  year = {2023},
+  eprint = {2312.02566},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: transformers trained on mazes form linearly decodable world representations of maze structure (arXiv title: Structured World Representations in Maze-Solving Transformers). WHY IT MATTERS: shows transformers represent maze topology, supporting probing goal and position information in our DTs.}
+}
+
+@inproceedings{spies2025causal,
+  author = {Spies, Alex F. and Edwards, William and Ivanitskiy, Michael I. and Skapars, Adrians and R{\"a}uker, Tilman and Inoue, Katsumi and Russo, Alessandra and Shanahan, Murray},
+  title = {Transformers use causal world models in maze-solving tasks},
+  booktitle = {Workshop at ICLR 2025},
+  year = {2025},
+  eprint = {2412.11867},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: sparse autoencoders and circuit analysis find causal world-model features in maze-solving transformers. WHY IT MATTERS: mechanistic precedent for transformers solving mazes with identifiable internal structure.}
+}
+
+@inproceedings{taufeeque2024planning,
+  author = {Taufeeque, Mohammad and Quirke, Philip and Li, Maximilian and Cundy, Chris and Tucker, Aaron David and Gleave, Adam and Garriga-Alonso, Adri{\`a}},
+  title = {Planning in a recurrent neural network that plays {Sokoban}},
+  booktitle = {ICML 2024 Mechanistic Interpretability Workshop},
+  year = {2024},
+  eprint = {2407.15421},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: reverse-engineers planning in a recurrent Sokoban agent. WHY IT MATTERS: mechanistic study of a planning agent, relevant to our GRU comparison architecture.}
+}
+
+% ---------- H. Added after the OpenAlex citation search (18 Dec 2026) ----------
+
+@misc{brown2026goal,
+  author = {Brown, Jason Ross and Young, Edward James},
+  title = {Understanding goal generalisation in sequential reinforcement learning},
+  howpublished = {arXiv preprint arXiv:2605.23565},
+  year = {2026},
+  eprint = {2605.23565},
+  archiveprefix = {arXiv},
+  annote = {READ: abstract, introduction and setup (PDF); results not read in detail. KEY POINT: CNN agents trained on procedurally generated 8x8 mazes with a goal object of fixed colour and shape; over 100 sequential (one- or two-stage) training pipelines evaluated in over 250 out-of-distribution environments. Salient features drive generalization and goals learned early can persist. A method called latent policy gradients predicts the OOD preference from the training pipeline (example in Figure 1: 71 vs 29 percent predicted, 73 vs 27 empirical). WHY IT MATTERS: the closest recent work on predicting goal-generalization behaviour, but it predicts from the training pipeline (known training history), not from a trained model's internals, and uses online RL CNN agents; contrast with our ID-only diagnosis of finished models.}
+}
+
+@inproceedings{nishi2026physical,
+  author = {Nishi, Kento and Tang, Raphael and Kumar, Karun and Park, Core Francisco and Tanaka, Hidenori},
+  title = {Mechanisms of misgeneralization in physical sequence modeling},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2026},
+  eprint = {2605.20299},
+  archiveprefix = {arXiv},
+  annote = {READ: abstract and introduction (PDF). KEY POINT: generative sequence models (diffusion) trained on curated demonstrations, for example maze-navigation travel distances, produce trajectories that each look plausible while the aggregate distribution over a physical quantity is wrong; a data deviation kernel predicts which values gain or lose mass, and a coordinate-system change mitigates it. WHY IT MATTERS: shows data curation shaping what a sequence model generalizes to, in a maze setting; it is not goal misgeneralization and uses diffusion models, so cite only as adjacent sequence-model evidence.}
+}
+
+@misc{steinmann2024navigating,
+  author = {Steinmann, David and Divo, Felix and Kraus, Maurice and W{\"u}st, Antonia and Struppek, Lukas and Friedrich, Felix and Kersting, Kristian},
+  title = {Navigating shortcuts, spurious correlations, and confounders: From origins via detection to mitigation},
+  howpublished = {arXiv preprint arXiv:2412.05152},
+  year = {2024},
+  eprint = {2412.05152},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: unifying taxonomy of shortcut learning (Clever Hans, spurious correlations, confounders) that organizes detection and mitigation approaches and open challenges. WHY IT MATTERS: survey to cite for the general shortcut-learning framing and for positioning our ID-only detection among detection methods.}
+}
+
+@article{ye2026clever,
+  author = {Ye, Wenqian and others},
+  title = {The {Clever Hans} mirage: A comprehensive survey on spurious correlations in machine learning},
+  journal = {Transactions on Machine Learning Research},
+  year = {2026},
+  eprint = {2402.12715},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: survey with a fine-grained taxonomy of methods addressing spurious correlations in machine learning. WHY IT MATTERS: second survey for the shortcut-learning background; check the full author list and publication year before final citation (the record lists many authors and a TMLR venue).}
+}
+
+@misc{delfosse2025drl,
+  author = {Delfosse, Quentin and Bl{\"u}ml, Jannis and Tatai, Fabian and Vincent, Th{\'e}o and Gregori, Bjarne and Dillies, Elisabeth and Peters, Jan and Rothkopf, Constantin and Kersting, Kristian},
+  title = {Deep reinforcement learning agents are not even close to human intelligence},
+  howpublished = {arXiv preprint arXiv:2505.21731},
+  year = {2025},
+  eprint = {2505.21731},
+  archiveprefix = {arXiv},
+  annote = {READ: ABSTRACT. KEY POINT: HackAtari task variations show RL agents lose performance on simplified versions of their training tasks, revealing consistent reliance on shortcuts across algorithms and architectures. WHY IT MATTERS: broad evidence that trained RL agents rely on shortcuts that standard training-distribution evaluation does not expose.}
+}

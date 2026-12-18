@@ -1,0 +1,66 @@
+% fig_arch.tex -- architecture of the Decision Transformer (one-column tikzpicture).
+% Needs: \usepackage{tikz} \usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+% Use inside:  \begin{figure}[t] \centering \input{fig_arch} \caption{...} \end{figure}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >=Stealth,
+  box/.style={draw, rounded corners=1.2pt, minimum height=0.55cm, align=center, inner sep=2pt, line width=0.4pt},
+  tok/.style={box, minimum width=0.62cm, minimum height=0.48cm},
+  inp/.style={box, fill=gray!10},
+  rbox/.style={tok, fill=orange!22},
+  sbox/.style={tok, fill=blue!15},
+  abox/.style={tok, fill=green!18},
+  att/.style={box, fill=violet!14, minimum width=2.7cm},
+  mlp/.style={box, fill=yellow!28, minimum width=2.7cm},
+  plus/.style={draw, circle, inner sep=0pt, minimum size=0.36cm, line width=0.4pt},
+  arr/.style={->, line width=0.4pt}
+]
+% ---- inputs (one row per timestep t)
+\node[inp, minimum width=1.9cm] (R)  at (0.95,0)  {return-to-go\\[-1pt]$R_t$};
+\node[inp, minimum width=2.5cm] (S)  at (4.15,0)  {maze $s_t$\\[-1pt]$3{\times}11{\times}11$};
+\node[inp, minimum width=1.9cm] (A)  at (7.35,0)  {action\\[-1pt]$a_t$};
+% ---- embeddings and state encoder
+\node[box, minimum width=1.9cm, fill=orange!22] (eR) at (0.95,-1.25) {embed\\[-1pt]$\to128$};
+\node[box, minimum width=1.9cm, fill=green!18]  (eA) at (7.35,-1.25) {embed\\[-1pt]$\to128$};
+\node[box, minimum width=2.5cm, fill=blue!15] (c1) at (4.15,-1.0) {conv $3{\times}3$, 32};
+\node[box, minimum width=2.5cm, fill=blue!15] (c2) at (4.15,-1.62) {conv $3{\times}3$, 32};
+\node[box, minimum width=2.5cm, fill=blue!25] (c3) at (4.15,-2.36) {input layer\\[-1pt]{\tiny $3872\to128$, weights per cell}};
+\draw[arr] (R) -- (eR); \draw[arr] (A) -- (eA);
+\draw[arr] (S) -- (c1); \draw[arr] (c1) -- (c2); \draw[arr] (c2) -- (c3);
+\node[font=\scriptsize\itshape, align=center] at (6.25,-1.9) {state\\[-1pt]encoder};
+% ---- token sequence
+\node[rbox] (t1) at (2.3,-3.55) {$R_t$};
+\node[sbox] (t2) at (3.0,-3.55) {$s_t$};
+\node[abox] (t3) at (3.7,-3.55) {$a_t$};
+\node[left=0.05cm of t1] (dots1) {$\cdots$};
+\node[right=0.05cm of t3] (dots2) {$\cdots$};
+\node[font=\tiny, text=black!70] at (5.7,-3.95) {positions $3t,\,3t{+}1,\,3t{+}2$ in the sequence};
+\draw[arr] (eR.south) |- (dots1.west);
+\draw[arr] (c3.south) -- ++(0,-0.2) -| (t2.north);
+\draw[arr] (eA.south) |- (dots2.east);
+% ---- transformer blocks
+\coordinate (m) at (3.0,-4.35);
+\node[plus] (p1) at (3.0,-5.55) {+};
+\node[plus] (p2) at (3.0,-6.85) {+};
+\node[att] (at) at (5.7,-4.95) {causal self-attention\\[-1pt]4 heads, $d_{\rm model}{=}128$};
+\node[mlp] (ml) at (5.7,-6.25) {MLP $128\to512\to128$\\[-1pt]GELU};
+\draw[line width=0.4pt] (t2.south) -- (m);
+\draw[arr] (m) -- (p1);
+\draw[arr] (p1) -- (p2);
+\draw[arr] (3.0,-4.55) -| (at.north);
+\draw[arr] (at.south) |- (p1.east);
+\draw[arr] (3.0,-5.85) -| (ml.north);
+\draw[arr] (ml.south) |- (p2.east);
+\coordinate (lft) at (2.0,-5.5);
+\node[font=\tiny, text=black!70, rotate=90] at (2.35,-5.55) {residual stream};
+\begin{scope}[on background layer]
+  \node[draw, dashed, rounded corners=2pt, fit=(p1)(p2)(at)(ml)(m)(lft), inner sep=5pt, line width=0.4pt, fill=black!3] (blk) {};
+\end{scope}
+\node[anchor=north east, font=\scriptsize\bfseries] at (blk.north east) {$\times4$ blocks};
+% ---- output head
+\node[box, minimum width=2.7cm] (hd) at (3.0,-8.15) {linear $128\to4$};
+\node[box, minimum width=2.7cm, fill=green!10] (out) at (3.0,-9.05) {action logits $a_t$};
+\draw[arr] (p2.south) -- (hd.north) node[midway, right=1pt, font=\tiny, text=black!70] {read at $s_t$};
+\draw[arr] (hd) -- (out);
+\node[font=\tiny, text=black!70, anchor=west, align=left] at (4.6,-8.6) {trained with cross-entropy\\[-1pt]against the expert action};
+\end{tikzpicture}
