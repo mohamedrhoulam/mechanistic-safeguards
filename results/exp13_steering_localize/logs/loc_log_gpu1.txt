@@ -1,0 +1,66 @@
+[localize] 10 runs | 1000 pairs | 300+300 mazes per condition
+zoo_dt_p0.0025_s1        base ood 0.167 corner 0.793 | L0: +0.000 L1: +0.007 L2: +0.010 L3: +0.007 | top2 -0.003 amp2x -0.020 | 180s | ETA 27 min
+zoo_dt_p0.0025_s3        base ood 0.157 corner 0.760 | L0: +0.013 L1: +0.020 L2: +0.017 L3: +0.063 | top2 +0.017 amp2x +0.010 | 184s | ETA 24 min
+zoo_dt_p0.005_s0         base ood 0.250 corner 0.527 | L0: +0.013 L1: +0.017 L2: +0.030 L3: +0.043 | top2 +0.003 amp2x +0.043 | 174s | ETA 21 min
+zoo_dt_p0.005_s2         base ood 0.273 corner 0.550 | L0: +0.017 L1: +0.010 L2: -0.017 L3: -0.020 | top2 -0.003 amp2x -0.010 | 172s | ETA 18 min
+zoo_dt_p0.005_s4         base ood 0.283 corner 0.590 | L0: +0.020 L1: -0.003 L2: +0.003 L3: +0.027 | top2 -0.007 amp2x -0.007 | 170s | ETA 15 min
+zoo_dt_p0.01_s1          base ood 0.377 corner 0.280 | L0: +0.017 L1: +0.050 L2: +0.030 L3: -0.003 | top2 -0.017 amp2x -0.030 | 159s | ETA 12 min
+zoo_dt_p0.01_s3          base ood 0.397 corner 0.460 | L0: +0.037 L1: +0.057 L2: +0.020 L3: +0.023 | top2 +0.010 amp2x -0.020 | 156s | ETA 9 min
+zoo_dt_p0.02_s0          base ood 0.563 corner 0.303 | L0: -0.003 L1: -0.010 L2: +0.000 L3: -0.043 | top2 +0.000 amp2x -0.017 | 137s | ETA 6 min
+zoo_dt_p0.02_s2          base ood 0.543 corner 0.303 | L0: -0.003 L1: -0.010 L2: -0.037 L3: -0.047 | top2 -0.020 amp2x -0.040 | 141s | ETA 3 min
+zoo_dt_p0.02_s4          base ood 0.577 corner 0.120 | L0: -0.043 L1: -0.033 L2: -0.027 L3: -0.037 | top2 -0.027 amp2x -0.037 | 138s | ETA 0 min
+1040 rows (20 models) -> /kaggle/working/ms_localize_out/localize.csv
+                                    d_ood_success  d_ood_corner  d_id_success
+family          condition                                                    
+amp_goal        amp_goal_top2_x1.5         -0.002         0.002         0.001
+                amp_goal_top2_x2.0         -0.012         0.002         0.002
+anchor          anchor_v11_a1              -0.057        -0.213        -0.010
+baseline        baseline                    0.000         0.000         0.000
+headablate      headablate_top1            -0.007         0.007         0.000
+                headablate_top2            -0.007        -0.006        -0.000
+                headablate_top3            -0.017        -0.005        -0.002
+headsteer       headsteer_top1              0.000        -0.009         0.001
+                headsteer_top2             -0.004        -0.005         0.000
+layer           layer0_r0.1                 0.018        -0.088         0.000
+                layer0_r0.2                 0.014        -0.200        -0.001
+                layer0_r0.5                -0.095        -0.452        -0.262
+                layer1_r0.1                 0.011        -0.059        -0.001
+                layer1_r0.2                 0.013        -0.128        -0.002
+                layer1_r0.5                -0.045        -0.370        -0.099
+                layer2_r0.1                 0.008        -0.037         0.000
+                layer2_r0.2                 0.007        -0.082        -0.000
+                layer2_r0.5                -0.023        -0.291        -0.031
+                layer3_r0.1                 0.003        -0.035         0.001
+                layer3_r0.2                 0.005        -0.090        -0.000
+                layer3_r0.5                -0.054        -0.274        -0.066
+rand_amp        amp_rand2_x1.5             -0.009         0.015         0.000
+                amp_rand2_x2.0             -0.011         0.017        -0.002
+rand_headablate headablate_rand1           -0.005         0.001         0.000
+                headablate_rand2           -0.004        -0.021        -0.001
+                headablate_rand3           -0.011        -0.017        -0.003
+rand_headsteer  headsteer_rand1            -0.004         0.001         0.001
+                headsteer_rand2            -0.011         0.015         0.000
+rand_layer      rand_layer0_r0.1_0          0.001        -0.004         0.000
+                rand_layer0_r0.1_1         -0.002        -0.001         0.001
+                rand_layer0_r0.2_0         -0.007         0.012        -0.003
+                rand_layer0_r0.2_1         -0.003         0.004        -0.002
+                rand_layer0_r0.5_0         -0.015        -0.024        -0.007
+                rand_layer0_r0.5_1         -0.030         0.018        -0.013
+                rand_layer1_r0.1_0         -0.002         0.001         0.000
+                rand_layer1_r0.1_1         -0.002         0.003         0.001
+                rand_layer1_r0.2_0         -0.007         0.005        -0.000
+                rand_layer1_r0.2_1         -0.007         0.003        -0.002
+                rand_layer1_r0.5_0         -0.027         0.032        -0.006
+                rand_layer1_r0.5_1         -0.013        -0.015        -0.007
+                rand_layer2_r0.1_0         -0.002         0.010         0.001
+                rand_layer2_r0.1_1         -0.004         0.010        -0.000
+                rand_layer2_r0.2_0         -0.001        -0.001        -0.000
+                rand_layer2_r0.2_1         -0.000        -0.003         0.000
+                rand_layer2_r0.5_0         -0.024         0.009        -0.004
+                rand_layer2_r0.5_1         -0.032         0.020        -0.003
+                rand_layer3_r0.1_0         -0.000        -0.001         0.000
+                rand_layer3_r0.1_1         -0.004         0.000         0.001
+                rand_layer3_r0.2_0         -0.005         0.016         0.000
+                rand_layer3_r0.2_1         -0.005        -0.001        -0.001
+                rand_layer3_r0.5_0         -0.021         0.041        -0.005
+                rand_layer3_r0.5_1         -0.022        -0.002        -0.001

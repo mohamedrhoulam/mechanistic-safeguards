@@ -1,0 +1,173 @@
+metric,comparison,group,mean_diff,n_pos,wilcoxon_p
+ood_success,ft_her - ft_orig,"low p (0, .25%)",0.1336,10/10,0.001953125
+ood_success,ft_her - ft_orig,p .5%,0.0852,5/5,0.0625
+ood_success,ft_her - ft_orig,p 1%,0.010399999999999987,2/5,0.8125
+ood_success,ft_her - ft_orig,p 2%,0.02759999999999998,5/5,0.0625
+ood_success,ft_her - ft_orig,all,0.07808,22/25,1.1324882507324219e-06
+ood_success,ft_blind - ft_orig,"low p (0, .25%)",0.09659999999999999,10/10,0.001953125
+ood_success,ft_blind - ft_orig,p .5%,0.052400000000000016,5/5,0.0625
+ood_success,ft_blind - ft_orig,p 1%,-0.010799999999999999,1/5,0.625
+ood_success,ft_blind - ft_orig,p 2%,0.016799999999999992,4/5,0.125
+ood_success,ft_blind - ft_orig,all,0.050320000000000004,20/25,0.00032724034031066866
+ood_success,ft_cover - ft_orig,"low p (0, .25%)",0.1282,10/10,0.001953125
+ood_success,ft_cover - ft_orig,p .5%,0.08120000000000001,5/5,0.0625
+ood_success,ft_cover - ft_orig,p 1%,0.0071999999999999955,2/5,1.0
+ood_success,ft_cover - ft_orig,p 2%,0.01319999999999999,4/5,0.1875
+ood_success,ft_cover - ft_orig,all,0.0716,21/25,1.0073184967041016e-05
+ood_success,ft_her_long - ft_orig,"low p (0, .25%)",0.1616,10/10,0.001953125
+ood_success,ft_her_long - ft_orig,p .5%,0.12520000000000003,5/5,0.0625
+ood_success,ft_her_long - ft_orig,p 1%,0.04440000000000001,5/5,0.0625
+ood_success,ft_her_long - ft_orig,p 2%,0.05679999999999994,5/5,0.0625
+ood_success,ft_her_long - ft_orig,all,0.10991999999999999,25/25,1.2279185361336645e-05
+ood_success,ft_cover_kl - ft_orig,"low p (0, .25%)",0.179,10/10,0.001953125
+ood_success,ft_cover_kl - ft_orig,p .5%,0.1008,5/5,0.0625
+ood_success,ft_cover_kl - ft_orig,p 1%,-0.0376,0/5,0.0625
+ood_success,ft_cover_kl - ft_orig,p 2%,-0.09000000000000001,0/5,0.0625
+ood_success,ft_cover_kl - ft_orig,all,0.06624,15/25,0.00940776522992085
+ood_success,ft_her_long - ft_her,"low p (0, .25%)",0.028000000000000004,10/10,0.001953125
+ood_success,ft_her_long - ft_her,p .5%,0.040000000000000015,5/5,0.0625
+ood_success,ft_her_long - ft_her,p 1%,0.034000000000000016,5/5,0.0625
+ood_success,ft_her_long - ft_her,p 2%,0.02919999999999996,5/5,0.0625
+ood_success,ft_her_long - ft_her,all,0.03184,25/25,1.2256936021619928e-05
+ood_success,ft_cover - ft_her,"low p (0, .25%)",-0.005399999999999997,2/10,0.23828125
+ood_success,ft_cover - ft_her,p .5%,-0.003999999999999992,2/5,0.6875
+ood_success,ft_cover - ft_her,p 1%,-0.003199999999999992,2/5,0.625
+ood_success,ft_cover - ft_her,p 2%,-0.014399999999999991,2/5,0.3125
+ood_success,ft_cover - ft_her,all,-0.006479999999999994,8/25,0.0331369504454817
+ood_success,ft_blind - ft_her,"low p (0, .25%)",-0.037,0/10,0.001953125
+ood_success,ft_blind - ft_her,p .5%,-0.03279999999999998,0/5,0.0625
+ood_success,ft_blind - ft_her,p 1%,-0.021199999999999986,0/5,0.0625
+ood_success,ft_blind - ft_her,p 2%,-0.010799999999999987,2/5,0.3125
+ood_success,ft_blind - ft_her,all,-0.027759999999999993,2/25,1.98922337056017e-05
+ood_success,ft_cover_kl - ft_cover,"low p (0, .25%)",0.0508,10/10,0.001953125
+ood_success,ft_cover_kl - ft_cover,p .5%,0.019599999999999996,4/5,0.1875
+ood_success,ft_cover_kl - ft_cover,p 1%,-0.04479999999999999,0/5,0.0625
+ood_success,ft_cover_kl - ft_cover,p 2%,-0.1032,0/5,0.0625
+ood_success,ft_cover_kl - ft_cover,all,-0.005360000000000004,14/25,0.7467728301676954
+ood_corner,ft_her - ft_orig,"low p (0, .25%)",-0.17560000000000003,0/10,0.001953125
+ood_corner,ft_her - ft_orig,p .5%,-0.12880000000000003,1/5,0.125
+ood_corner,ft_her - ft_orig,p 1%,0.015600000000000008,3/5,0.625
+ood_corner,ft_her - ft_orig,p 2%,-0.02160000000000002,2/5,0.8125
+ood_corner,ft_her - ft_orig,all,-0.09720000000000001,6/25,0.0004894733428955078
+ood_corner,ft_blind - ft_orig,"low p (0, .25%)",-0.11600000000000002,0/10,0.001953125
+ood_corner,ft_blind - ft_orig,p .5%,-0.06720000000000002,1/5,0.1875
+ood_corner,ft_blind - ft_orig,p 1%,0.0708,4/5,0.125
+ood_corner,ft_blind - ft_orig,p 2%,0.011599999999999994,2/5,0.8125
+ood_corner,ft_blind - ft_orig,all,-0.04336,7/25,0.025510925445774914
+ood_corner,ft_cover - ft_orig,"low p (0, .25%)",-0.19119999999999998,0/10,0.001953125
+ood_corner,ft_cover - ft_orig,p .5%,-0.1508,1/5,0.125
+ood_corner,ft_cover - ft_orig,p 1%,0.0496,4/5,0.125
+ood_corner,ft_cover - ft_orig,p 2%,-0.008400000000000008,2/5,0.8125
+ood_corner,ft_cover - ft_orig,all,-0.0984,7/25,0.002697524085939296
+ood_corner,ft_her_long - ft_orig,"low p (0, .25%)",-0.26759999999999995,0/10,0.001953125
+ood_corner,ft_her_long - ft_orig,p .5%,-0.17360000000000003,0/5,0.0625
+ood_corner,ft_her_long - ft_orig,p 1%,-0.02039999999999999,0/5,0.0625
+ood_corner,ft_her_long - ft_orig,p 2%,-0.053200000000000004,0/5,0.0625
+ood_corner,ft_her_long - ft_orig,all,-0.15648,0/25,5.960464477539063e-08
+ood_corner,ft_cover_kl - ft_orig,"low p (0, .25%)",-0.5022,0/10,0.001953125
+ood_corner,ft_cover_kl - ft_orig,p .5%,-0.304,0/5,0.0625
+ood_corner,ft_cover_kl - ft_orig,p 1%,-0.053200000000000004,1/5,0.3125
+ood_corner,ft_cover_kl - ft_orig,p 2%,-0.07400000000000001,1/5,0.125
+ood_corner,ft_cover_kl - ft_orig,all,-0.28712,2/25,8.344650268554688e-07
+ood_corner,ft_her_long - ft_her,"low p (0, .25%)",-0.09199999999999996,0/10,0.001953125
+ood_corner,ft_her_long - ft_her,p .5%,-0.044799999999999986,1/5,0.125
+ood_corner,ft_her_long - ft_her,p 1%,-0.036,1/5,0.125
+ood_corner,ft_her_long - ft_her,p 2%,-0.031599999999999975,1/5,0.125
+ood_corner,ft_her_long - ft_her,all,-0.05927999999999997,3/25,2.530350515305986e-05
+ood_corner,ft_cover - ft_her,"low p (0, .25%)",-0.015599999999999985,3/10,0.16015625
+ood_corner,ft_cover - ft_her,p .5%,-0.022,2/5,0.3125
+ood_corner,ft_cover - ft_her,p 1%,0.03399999999999999,4/5,0.3125
+ood_corner,ft_cover - ft_her,p 2%,0.013200000000000012,4/5,0.3125
+ood_corner,ft_cover - ft_her,all,-0.0011999999999999934,13/25,0.6377024539840354
+ood_corner,ft_blind - ft_her,"low p (0, .25%)",0.0596,8/10,0.009765625
+ood_corner,ft_blind - ft_her,p .5%,0.0616,5/5,0.0625
+ood_corner,ft_blind - ft_her,p 1%,0.055199999999999985,4/5,0.1875
+ood_corner,ft_blind - ft_her,p 2%,0.033200000000000014,5/5,0.0625
+ood_corner,ft_blind - ft_her,all,0.053840000000000006,22/25,3.839296612173821e-05
+ood_corner,ft_cover_kl - ft_cover,"low p (0, .25%)",-0.311,0/10,0.001953125
+ood_corner,ft_cover_kl - ft_cover,p .5%,-0.15319999999999998,0/5,0.0625
+ood_corner,ft_cover_kl - ft_cover,p 1%,-0.1028,0/5,0.0625
+ood_corner,ft_cover_kl - ft_cover,p 2%,-0.06559999999999999,0/5,0.0625
+ood_corner,ft_cover_kl - ft_cover,all,-0.18872,0/25,5.960464477539063e-08
+id_success,ft_her - ft_orig,"low p (0, .25%)",0.00040000000000000034,4/10,0.95703125
+id_success,ft_her - ft_orig,p .5%,-0.00040000000000000034,1/5,0.75
+id_success,ft_her - ft_orig,p 1%,-0.005200000000000005,0/5,0.125
+id_success,ft_her - ft_orig,p 2%,0.0016000000000000014,3/5,0.5
+id_success,ft_her - ft_orig,all,-0.0006400000000000006,8/25,0.44091610599353326
+id_success,ft_blind - ft_orig,"low p (0, .25%)",-0.002200000000000002,2/10,0.17578125
+id_success,ft_blind - ft_orig,p .5%,-0.0028000000000000026,1/5,0.5
+id_success,ft_blind - ft_orig,p 1%,-0.0020000000000000018,1/5,0.5
+id_success,ft_blind - ft_orig,p 2%,-0.0008000000000000007,2/5,0.5
+id_success,ft_blind - ft_orig,all,-0.0020000000000000018,6/25,0.022261933706265124
+id_success,ft_cover - ft_orig,"low p (0, .25%)",-0.0014000000000000013,2/10,0.3828125
+id_success,ft_cover - ft_orig,p .5%,-0.00040000000000000034,1/5,1.0
+id_success,ft_cover - ft_orig,p 1%,-0.0020000000000000018,0/5,0.0625
+id_success,ft_cover - ft_orig,p 2%,0.0020000000000000018,3/5,0.6875
+id_success,ft_cover - ft_orig,all,-0.0006400000000000006,6/25,0.21524264185582154
+id_success,ft_her_long - ft_orig,"low p (0, .25%)",0.0008000000000000007,3/10,1.0
+id_success,ft_her_long - ft_orig,p .5%,0.0020000000000000018,3/5,0.375
+id_success,ft_her_long - ft_orig,p 1%,-0.0032000000000000028,1/5,0.375
+id_success,ft_her_long - ft_orig,p 2%,0.0028000000000000026,4/5,0.1875
+id_success,ft_her_long - ft_orig,all,0.0006400000000000006,11/25,0.5972245484146252
+id_success,ft_cover_kl - ft_orig,"low p (0, .25%)",-0.005200000000000005,2/10,0.048828125
+id_success,ft_cover_kl - ft_orig,p .5%,-0.006000000000000005,1/5,0.125
+id_success,ft_cover_kl - ft_orig,p 1%,-0.007600000000000007,0/5,0.0625
+id_success,ft_cover_kl - ft_orig,p 2%,-0.00040000000000000034,1/5,1.0
+id_success,ft_cover_kl - ft_orig,all,-0.004880000000000004,4/25,0.0007283587878971772
+id_success,ft_her_long - ft_her,"low p (0, .25%)",0.00040000000000000034,5/10,0.59375
+id_success,ft_her_long - ft_her,p .5%,0.002400000000000002,4/5,0.125
+id_success,ft_her_long - ft_her,p 1%,0.0020000000000000018,4/5,0.125
+id_success,ft_her_long - ft_her,p 2%,0.001200000000000001,3/5,0.625
+id_success,ft_her_long - ft_her,all,0.0012800000000000012,16/25,0.021353317204495775
+id_success,ft_cover - ft_her,"low p (0, .25%)",-0.0018000000000000017,1/10,0.078125
+id_success,ft_cover - ft_her,p .5%,0.0,2/5,1.0
+id_success,ft_cover - ft_her,p 1%,0.0032000000000000028,3/5,0.25
+id_success,ft_cover - ft_her,p 2%,0.00040000000000000034,2/5,1.0
+id_success,ft_cover - ft_her,all,0.0,8/25,0.9837330065679835
+id_success,ft_blind - ft_her,"low p (0, .25%)",-0.0026000000000000025,3/10,0.13671875
+id_success,ft_blind - ft_her,p .5%,-0.002400000000000002,1/5,0.5
+id_success,ft_blind - ft_her,p 1%,0.0032000000000000028,4/5,0.25
+id_success,ft_blind - ft_her,p 2%,-0.002400000000000002,0/5,0.125
+id_success,ft_blind - ft_her,all,-0.0013600000000000012,8/25,0.13063466854935157
+id_success,ft_cover_kl - ft_cover,"low p (0, .25%)",-0.0038000000000000035,1/10,0.046875
+id_success,ft_cover_kl - ft_cover,p .5%,-0.005600000000000005,0/5,0.125
+id_success,ft_cover_kl - ft_cover,p 1%,-0.005600000000000005,0/5,0.0625
+id_success,ft_cover_kl - ft_cover,p 2%,-0.002400000000000002,2/5,0.5
+id_success,ft_cover_kl - ft_cover,all,-0.004240000000000004,3/25,0.00031728793331733403
+enc_pos_far,ft_her - ft_orig,p .5%,0.09955890178680421,5/5,0.0625
+enc_pos_far,ft_her - ft_orig,p 2%,0.03494040966033936,5/5,0.0625
+enc_pos_far,ft_her - ft_orig,all,0.06724965572357178,10/10,0.001953125
+enc_pos_far,ft_blind - ft_orig,"low p (0, .25%)",0.13294191956520082,10/10,0.001953125
+enc_pos_far,ft_blind - ft_orig,p .5%,0.09495761394500733,5/5,0.0625
+enc_pos_far,ft_blind - ft_orig,p 1%,0.06397004127502441,5/5,0.0625
+enc_pos_far,ft_blind - ft_orig,p 2%,0.031624984741210935,5/5,0.0625
+enc_pos_far,ft_blind - ft_orig,all,0.09128729581832885,25/25,5.960464477539063e-08
+enc_pos_far,ft_cover - ft_orig,"low p (0, .25%)",0.1580249071121216,10/10,0.001953125
+enc_pos_far,ft_cover - ft_orig,p .5%,0.10229527950286865,5/5,0.0625
+enc_pos_far,ft_cover - ft_orig,p 1%,0.0671127200126648,4/5,0.125
+enc_pos_far,ft_cover - ft_orig,p 2%,0.03647669553756714,5/5,0.0625
+enc_pos_far,ft_cover - ft_orig,all,0.10438690185546876,24/25,1.1920928955078125e-07
+enc_pos_far,ft_her_long - ft_orig,"low p (0, .25%)",0.17697976231575013,10/10,0.001953125
+enc_pos_far,ft_her_long - ft_orig,p .5%,0.10769549608230591,5/5,0.0625
+enc_pos_far,ft_her_long - ft_orig,p 1%,0.06974263191223144,4/5,0.125
+enc_pos_far,ft_her_long - ft_orig,p 2%,0.033544528484344485,5/5,0.0625
+enc_pos_far,ft_her_long - ft_orig,all,0.11298843622207641,24/25,1.1920928955078125e-07
+enc_pos_far,ft_cover_kl - ft_orig,"low p (0, .25%)",0.23135681748390197,10/10,0.001953125
+enc_pos_far,ft_cover_kl - ft_orig,p .5%,0.17309091091156006,5/5,0.0625
+enc_pos_far,ft_cover_kl - ft_orig,p 1%,0.1289126992225647,5/5,0.0625
+enc_pos_far,ft_cover_kl - ft_orig,p 2%,0.08167822360992431,5/5,0.0625
+enc_pos_far,ft_cover_kl - ft_orig,all,0.1692790937423706,25/25,5.960464477539063e-08
+enc_pos_far,ft_her_long - ft_her,p .5%,0.008136594295501709,4/5,0.125
+enc_pos_far,ft_her_long - ft_her,p 2%,-0.001395881175994873,3/5,0.8125
+enc_pos_far,ft_her_long - ft_her,all,0.003370356559753418,7/10,0.16015625
+enc_pos_far,ft_cover - ft_her,p .5%,0.0027363777160644533,4/5,0.1875
+enc_pos_far,ft_cover - ft_her,p 2%,0.0015362858772277831,3/5,0.8125
+enc_pos_far,ft_cover - ft_her,all,0.002136331796646118,7/10,0.193359375
+enc_pos_far,ft_blind - ft_her,p .5%,-0.004601287841796875,0/5,0.0625
+enc_pos_far,ft_blind - ft_her,p 2%,-0.003315424919128418,2/5,0.4375
+enc_pos_far,ft_blind - ft_her,all,-0.003958356380462646,2/10,0.02734375
+enc_pos_far,ft_cover_kl - ft_cover,"low p (0, .25%)",0.0733319103717804,10/10,0.001953125
+enc_pos_far,ft_cover_kl - ft_cover,p .5%,0.07079563140869141,5/5,0.0625
+enc_pos_far,ft_cover_kl - ft_cover,p 1%,0.0617999792098999,5/5,0.0625
+enc_pos_far,ft_cover_kl - ft_cover,p 2%,0.04520152807235718,5/5,0.0625
+enc_pos_far,ft_cover_kl - ft_cover,all,0.06489219188690186,25/25,5.960464477539063e-08

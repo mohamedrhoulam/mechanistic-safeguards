@@ -1,0 +1,5 @@
+zoo_dt_p0.0025_s2: 20000 own episodes (0.0024 random-goal), 14457 relabeled (goal dist 10.4) | 85s
+  base     id 0.978 ood 0.170 corner 0.770 | 13s
+  ft_orig  id 0.974 ood 0.174 corner 0.722 | 301s
+  ft_her   id 0.974 ood 0.292 corner 0.616 | 290s
+  done zoo_dt_p0.0025_s2 in 11.5 min

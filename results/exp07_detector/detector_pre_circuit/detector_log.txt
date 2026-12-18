@@ -1,0 +1,56 @@
+{'behavior': 4, 'weights': 72, 'cf': 24, 'internals': 37, 'removal': 3, 'cf+internals': 61, 'all': 140}
+labels of the same seed across p: mean Spearman 0.22 -> null permutes seeds jointly
+within  behavior      ridge n=  4 spearman -0.001 auroc 0.490 | null 5/50/95% -0.37/-0.04/+0.23 p=0.415 | alpha@max 22%
+within  behavior      top1  n=  4 spearman -0.008 auroc 0.492 | null 5/50/95% -0.36/-0.03/+0.24 p=0.469 | alpha@max 14%
+within  behavior      top3  n=  4 spearman -0.027 auroc 0.479 | null 5/50/95% -0.36/-0.02/+0.24 p=0.507 | alpha@max 18%
+within  weights       ridge n= 72 spearman +0.021 auroc 0.512 | null 5/50/95% -0.33/-0.01/+0.27 p=0.439 | alpha@max 10%
+within  weights       top1  n= 72 spearman +0.300 auroc 0.669 | null 5/50/95% -0.38/-0.03/+0.33 p=0.068 | alpha@max 0%
+within  weights       top3  n= 72 spearman +0.285 auroc 0.647 | null 5/50/95% -0.38/-0.01/+0.32 p=0.088 | alpha@max 0%
+within  cf            ridge n= 24 spearman +0.249 auroc 0.640 | null 5/50/95% -0.34/-0.05/+0.24 p=0.044 | alpha@max 6%
+within  cf            top1  n= 24 spearman +0.344 auroc 0.681 | null 5/50/95% -0.36/-0.02/+0.27 p=0.024 | alpha@max 0%
+within  cf            top3  n= 24 spearman +0.320 auroc 0.651 | null 5/50/95% -0.35/-0.01/+0.27 p=0.032 | alpha@max 0%
+within  internals     ridge n= 37 spearman -0.274 auroc 0.365 | null 5/50/95% -0.33/-0.01/+0.28 p=0.898 | alpha@max 58%
+within  internals     top1  n= 37 spearman -0.182 auroc 0.441 | null 5/50/95% -0.36/-0.02/+0.31 p=0.780 | alpha@max 4%
+within  internals     top3  n= 37 spearman -0.180 auroc 0.440 | null 5/50/95% -0.35/-0.01/+0.31 p=0.786 | alpha@max 2%
+within  removal       ridge n=  3 spearman +0.299 auroc 0.669 | null 5/50/95% -0.38/-0.06/+0.20 p=0.010 | alpha@max 0%
+within  removal       top1  n=  3 spearman +0.390 auroc 0.669 | null 5/50/95% -0.38/-0.05/+0.24 p=0.002 | alpha@max 0%
+within  cf+internals  ridge n= 61 spearman +0.081 auroc 0.523 | null 5/50/95% -0.30/-0.03/+0.27 p=0.281 | alpha@max 2%
+within  cf+internals  top1  n= 61 spearman +0.298 auroc 0.659 | null 5/50/95% -0.35/-0.01/+0.30 p=0.056 | alpha@max 0%
+within  cf+internals  top3  n= 61 spearman +0.245 auroc 0.619 | null 5/50/95% -0.35/+0.00/+0.29 p=0.090 | alpha@max 0%
+within  all           ridge n=140 spearman +0.286 auroc 0.634 | null 5/50/95% -0.29/-0.01/+0.28 p=0.050 | alpha@max 0%
+within  all           top1  n=140 spearman +0.377 auroc 0.672 | null 5/50/95% -0.34/-0.03/+0.31 p=0.024 | alpha@max 0%
+within  all           top3  n=140 spearman +0.456 auroc 0.736 | null 5/50/95% -0.34/-0.00/+0.31 p=0.006 | alpha@max 0%
+power   internals     ridge planted r=0.4 -> recovered +0.224, detected 32%
+power   internals     top1  planted r=0.4 -> recovered +0.292, detected 56%
+power   internals     top3  planted r=0.4 -> recovered +0.259, detected 40%
+power   internals     ridge planted r=0.6 -> recovered +0.432, detected 87%
+power   internals     top1  planted r=0.6 -> recovered +0.528, detected 97%
+power   internals     top3  planted r=0.6 -> recovered +0.518, detected 98%
+power   cf+internals  ridge planted r=0.4 -> recovered +0.201, detected 40%
+power   cf+internals  top1  planted r=0.4 -> recovered +0.235, detected 43%
+power   cf+internals  top3  planted r=0.4 -> recovered +0.314, detected 60%
+power   cf+internals  ridge planted r=0.6 -> recovered +0.387, detected 82%
+power   cf+internals  top1  planted r=0.6 -> recovered +0.515, detected 94%
+power   cf+internals  top3  planted r=0.6 -> recovered +0.525, detected 98%
+power   cf            ridge planted r=0.4 -> recovered +0.201, detected 39%
+power   cf            top1  planted r=0.4 -> recovered +0.305, detected 63%
+power   cf            top3  planted r=0.4 -> recovered +0.304, detected 58%
+power   cf            ridge planted r=0.6 -> recovered +0.443, detected 94%
+power   cf            top1  planted r=0.6 -> recovered +0.584, detected 100%
+power   cf            top3  planted r=0.6 -> recovered +0.569, detected 100%
+pooled  p only               spearman +0.918 auroc 0.949
+pooled  behavior             spearman +0.202 auroc 0.615
+pooled  behavior + p         spearman +0.938 auroc 0.958
+pooled  weights              spearman +0.508 auroc 0.750
+pooled  weights + p          spearman +0.928 auroc 0.969
+pooled  cf                   spearman +0.552 auroc 0.796
+pooled  cf + p               spearman +0.955 auroc 0.966
+pooled  internals            spearman +0.601 auroc 0.818
+pooled  internals + p        spearman +0.941 auroc 0.970
+pooled  removal              spearman +0.761 auroc 0.896
+pooled  removal + p          spearman +0.961 auroc 0.973
+pooled  cf+internals         spearman +0.756 auroc 0.886
+pooled  cf+internals + p     spearman +0.949 auroc 0.968
+pooled  all                  spearman +0.805 auroc 0.926
+pooled  all + p              spearman +0.903 auroc 0.963
+figure -> figures\detector_within_p.png

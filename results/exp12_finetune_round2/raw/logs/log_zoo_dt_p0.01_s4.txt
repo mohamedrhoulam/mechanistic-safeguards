@@ -1,0 +1,10 @@
+zoo_dt_p0.01_s4: relabel corner: 14416 episodes, goal dist 10.4, in corner 0.00
+zoo_dt_p0.01_s4: relabel blind: 18095 episodes, goal dist 10.7, in corner 0.43
+zoo_dt_p0.01_s4: relabel cover: 18095 episodes, goal dist 9.6, in corner 0.25
+  base         id 0.980 ood 0.422 corner 0.318 | read_far 0.125 pos_far 0.696 | 12s
+  ft_orig      id 0.984 ood 0.416 corner 0.200 | read_far 0.125 pos_far 0.701 | 163s
+  ft_her_long  id 0.974 ood 0.492 corner 0.186 | read_far 0.128 pos_far 0.700 | 598s
+  ft_blind     id 0.980 ood 0.474 corner 0.174 | read_far 0.124 pos_far 0.702 | 304s
+  ft_cover     id 0.982 ood 0.472 corner 0.240 | read_far 0.124 pos_far 0.696 | 304s
+  ft_cover_kl  id 0.976 ood 0.400 corner 0.136 | read_far 0.145 pos_far 0.754 | 596s
+  done zoo_dt_p0.01_s4 in 34.8 min

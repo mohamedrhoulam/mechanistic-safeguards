@@ -1,0 +1,15 @@
+1 runs on cuda -> /kaggle/working/ms_datasize_out/n50000/
+[run ] run_dt_p0.005_s1
+  generated /kaggle/working/ms/data/maze_p0.005_n50000_s1.npz in 142s
+  step   1000/10000 | train 0.9701 | val 0.8305 | 280s
+  step   2000/10000 | train 0.8182 | val 0.8077 | 427s
+  step   3000/10000 | train 0.7957 | val 0.7899 | 573s
+  step   4000/10000 | train 0.7819 | val 0.7914 | 720s
+  step   5000/10000 | train 0.7676 | val 0.7674 | 867s
+  step   6000/10000 | train 0.7600 | val 0.7527 | 1014s
+  step   7000/10000 | train 0.7509 | val 0.7526 | 1161s
+  step   8000/10000 | train 0.7449 | val 0.7530 | 1308s
+  step   9000/10000 | train 0.7406 | val 0.7499 | 1455s
+  step  10000/10000 | train 0.7388 | val 0.7490 | 1603s
+  done: ID 0.988 | OOD 0.280 | OOD corner 0.544 | 27.6 min
+3 runs -> /kaggle/working/ms_datasize_out/n50000/results.csv
