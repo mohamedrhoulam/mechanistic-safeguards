@@ -476,289 +476,51 @@ Underfull \hbox (badness 10000) in paragraph at lines 37--39
 \OT1/ptm/b/n/9 mech-a-nis-tic in-ter-pretabil-ity, hind-sight re-la-bel-ing, out-of-
  []
 
-
-LaTeX Warning: Reference `fig:id_vs_ood' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `langosco2022goal' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `shah2022correct' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `hubinger2019learned' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `shah2022correct' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `barth2026goal' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `langosco2022goal' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `ramanauskas2023colour' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `jucys2024vpt' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `steinmann2024navigating' on page 1 undefined on input line 47.
-
-
-LaTeX Warning: Citation `delfosse2025drl' on page 1 undefined on input line 47.
-
 <figs/col_id_vs_ood.png, id=4, 249.3315pt x 93.951pt>
 File: figs/col_id_vs_ood.png Graphic file (type png)
 <use figs/col_id_vs_ood.png>
 Package pdftex.def Info: figs/col_id_vs_ood.png  used on input line 51.
 (pdftex.def)             Requested size: 252.0pt x 94.95714pt.
-
-LaTeX Warning: Citation `barth2026goal' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `mini2023maze' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `trim2024mechanistic' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `chen2021decision' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `janner2021trajectory' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `dehaan2019causal' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `wen2020copycat' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `wang2026cset' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `langosco2022goal' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `sadek2025minimax' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `barth2026goal' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `miller2021accuracy' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `baek2022agreement' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `chou2026geometry' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `huang2025internal' on page 1 undefined on input line 56.
-
-
-LaTeX Warning: Citation `chen2021decision' on page 1 undefined on input line 62.
-
-
-LaTeX Warning: Citation `hubinger2019learned' on page 1 undefined on input line 68.
-
-
-LaTeX Warning: Citation `barth2026goal' on page 1 undefined on input line 68.
-
-
-LaTeX Warning: Citation `unterthiner2020predicting' on page 1 undefined on input line 68.
-
-
-LaTeX Warning: Citation `schurholt2021hyper' on page 1 undefined on input line 68.
-
-
-LaTeX Warning: Citation `langosco2022goal' on page 1 undefined on input line 68.
-
-
-LaTeX Warning: Citation `sadek2025minimax' on page 1 undefined on input line 68.
-
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
- <./figs/col_id_vs_ood.png>]
-
-LaTeX Warning: Citation `langosco2022goal' on page 2 undefined on input line 75.
-
-
-LaTeX Warning: Citation `ramanauskas2023colour' on page 2 undefined on input line 75.
-
-
-LaTeX Warning: Citation `sadek2025minimax' on page 2 undefined on input line 75.
-
-
-LaTeX Warning: Citation `naitelbarj2024llm' on page 2 undefined on input line 75.
-
-
-LaTeX Warning: Citation `mini2023maze' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `trim2024mechanistic' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `barth2026goal' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `tan2024steering' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `ivanitskiy2023linearly' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `spies2025causal' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `conmy2023automated' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `bhaskar2024edge' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `marks2025sparse' on page 2 undefined on input line 78.
-
-
-LaTeX Warning: Citation `miller2021accuracy' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `baek2022agreement' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `chou2026geometry' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `huang2025internal' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `zheng2025shortcutprobe' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `trinh2024mentor' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `brown2026goal' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `unterthiner2020predicting' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `schurholt2021hyper' on page 2 undefined on input line 81.
-
-
-LaTeX Warning: Citation `langosco2022goal' on page 2 undefined on input line 91.
-
-
-LaTeX Warning: Reference `sec:detect' on page 2 undefined on input line 91.
-
-
-LaTeX Warning: Reference `sec:training' on page 2 undefined on input line 91.
-
-(./fig_arch.tex)
-
-LaTeX Warning: Reference `fig:arch' on page 2 undefined on input line 105.
-
-
-LaTeX Warning: Citation `chen2021decision' on page 2 undefined on input line 105.
-
-
-LaTeX Warning: Reference `sec:detect' on page 2 undefined on input line 106.
-
-
-LaTeX Warning: Reference `sec:ft' on page 2 undefined on input line 106.
-
-[2]
-
-LaTeX Warning: Reference `sec:models' on page 3 undefined on input line 119.
-
-
-LaTeX Warning: Reference `sec:eval' on page 3 undefined on input line 119.
-
-
-LaTeX Warning: Reference `sec:ft' on page 3 undefined on input line 119.
-
-(./fig_flow.tex)
-
-LaTeX Warning: Reference `fig:flow' on page 3 undefined on input line 131.
-
-
-LaTeX Warning: Citation `conmy2023automated' on page 3 undefined on input line 142.
-
-
-LaTeX Warning: Citation `bhaskar2024edge' on page 3 undefined on input line 142.
-
-[3]
-
-LaTeX Warning: Citation `tan2024steering' on page 4 undefined on input line 149.
-
+ <./figs/col_id_vs_ood.png>] (./fig_arch.tex) [2] (./fig_flow.tex) [3]
 <figs/col_relabel.png, id=36, 249.3315pt x 93.951pt>
 File: figs/col_relabel.png Graphic file (type png)
 <use figs/col_relabel.png>
 Package pdftex.def Info: figs/col_relabel.png  used on input line 155.
 (pdftex.def)             Requested size: 252.0pt x 94.95714pt.
-
-LaTeX Warning: Citation `andrychowicz2017hindsight' on page 4 undefined on input line 161.
-
-
-LaTeX Warning: Citation `ghosh2021learning' on page 4 undefined on input line 161.
-
-
-LaTeX Warning: Reference `fig:relabel' on page 4 undefined on input line 161.
-
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 161.
-(/usr/share/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+ (/usr/share/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-
-LaTeX Warning: Reference `sec:detect' on page 4 undefined on input line 161.
-
 <figs/sweep_id_ood_vs_p.png, id=37, 1011.78pt x 303.534pt>
 File: figs/sweep_id_ood_vs_p.png Graphic file (type png)
 <use figs/sweep_id_ood_vs_p.png>
 Package pdftex.def Info: figs/sweep_id_ood_vs_p.png  used on input line 171.
 (pdftex.def)             Requested size: 252.0pt x 75.60078pt.
-
-LaTeX Warning: Reference `fig:sweep' on page 4 undefined on input line 176.
-
 <figs/detector_groups.png, id=38, 621.88335pt x 277.15546pt>
 File: figs/detector_groups.png Graphic file (type png)
 <use figs/detector_groups.png>
 Package pdftex.def Info: figs/detector_groups.png  used on input line 184.
 (pdftex.def)             Requested size: 226.79846pt x 101.07843pt.
-
-LaTeX Warning: Reference `fig:detect' on page 4 undefined on input line 191.
-
-[4 <./figs/col_relabel.png> <./figs/sweep_id_ood_vs_p.png> <./figs/detector_groups.png>]
-
-LaTeX Warning: Reference `fig:detect' on page 5 undefined on input line 197.
-
-
-LaTeX Warning: Reference `tab:fixes' on page 5 undefined on input line 230.
-
+ [4 <./figs/col_relabel.png> <./figs/sweep_id_ood_vs_p.png> <./figs/detector_groups.png>]
 <figs/optionB_finetune.png, id=48, 690.9012pt x 328.46715pt>
 File: figs/optionB_finetune.png Graphic file (type png)
 <use figs/optionB_finetune.png>
 Package pdftex.def Info: figs/optionB_finetune.png  used on input line 237.
 (pdftex.def)             Requested size: 226.79846pt x 107.82312pt.
-
-LaTeX Warning: Reference `sec:ft' on page 5 undefined on input line 242.
-
-
-LaTeX Warning: Reference `fig:fix' on page 5 undefined on input line 242.
-
-
-LaTeX Warning: Citation `barth2026goal' on page 5 undefined on input line 242.
+ (./RhoulamAddouli.bbl [5 <./figs/optionB_finetune.png>]
+Underfull \hbox (badness 2318) in paragraph at lines 71--72
+[]\OT1/ptm/m/n/8 K. Ab-del Sadek, M. Farrugia-Roberts, U. An-war, H. Er-lebach,
+ []
 
 
-LaTeX Warning: Reference `tab:fixes' on page 5 undefined on input line 242.
+Underfull \hbox (badness 1924) in paragraph at lines 92--93
+[]\OT1/ptm/m/n/8 H. Nait El Barj and T. Sautory, ``Re-in-force-ment learn-ing from
+ []
 
-No file RhoulamAddouli.bbl.
-[5 <./figs/optionB_finetune.png>]
+)
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -770,31 +532,22 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[6
-
-] (./RhoulamAddouli.aux)
+[6] (./RhoulamAddouli.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 15250 strings out of 469515
- 306011 string characters out of 5470806
- 714175 words of memory out of 5000000
- 43629 multiletter control sequences out of 15000+600000
- 673347 words of font info for 127 fonts, out of 8000000 for 9000
+ 15265 strings out of 469515
+ 306298 string characters out of 5470806
+ 715140 words of memory out of 5000000
+ 43642 multiletter control sequences out of 15000+600000
+ 672240 words of font info for 126 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  84i,9n,94p,1466b,1045s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on RhoulamAddouli.pdf (6 pages, 619499 bytes).
+Output written on RhoulamAddouli.pdf (6 pages, 626651 bytes).
 PDF statistics:
  143 PDF objects out of 1000 (max. 8388607)
  82 compressed objects within 1 object stream
