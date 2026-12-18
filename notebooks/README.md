@@ -2,8 +2,6 @@
 
 Each experiment has one prefix, `expNN_<name>`, used identically in `results/`, `notebooks/` and the matching section of `data/README.md`. The numbers 01 to 13 follow the order in which the experiments were run, because each one uses the output of earlier ones. The **Paper** column gives the section of the paper that reports it.
 
-There is no prompts column: the project uses no language model, so `prompts/` holds only a README (see `prompts/README.md`).
-
 | # | Experiment | Paper | Data (details in `data/README.md`) | Notebook (`notebooks/`) | Code (`src/`) | Results (`results/`) | Figures (`figures/`) |
 |---|---|---|---|---|---|---|---|
 | 01 | Pilot and return-target diagnosis | III-C | Generated: 10 pilot runs (DT, CNN, GRU) | [`exp01_pilot_diagnose_kaggle.ipynb`](notebooks/exp01_pilot_diagnose_kaggle.ipynb) | `train.py`, `diagnose.py` | [`exp01_pilot_diagnose/`](results/exp01_pilot_diagnose/) | – |
