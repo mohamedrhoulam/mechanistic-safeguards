@@ -33,6 +33,47 @@ Numbers are those of the paper.
   </tr>
 </table>
 
+## The model: Decision Transformer architecture and information flow
+
+The main model is a small **Decision Transformer** (DT, 1.31M parameters) that imitates a noisy shortest-path expert. A GRU policy (0.80M) and a CNN policy (0.52M) serve as baselines and share the same state encoder.
+
+<table>
+  <tr>
+    <td align="center"><img src="figures/dt_architecture.png" width="420"><br><sub><b>Architecture</b> (<code>dt_architecture.png</code>)</sub></td>
+    <td align="center"><img src="figures/dt_information_flow.png" width="420"><br><sub><b>Information flow during a rollout</b> (<code>dt_information_flow.png</code>)</sub></td>
+  </tr>
+</table>
+
+### Architecture
+
+Every time step contributes three tokens to one sequence, placed at positions `3t`, `3t+1`, `3t+2`:
+
+| Token | Input | Embedding into 128 dimensions |
+|---|---|---|
+| `R_t` | Return-to-go: the target return the agent is asked to achieve (a scalar) | Learned embedding |
+| `s_t` | The maze, a 3×11×11 grid with binary channels for walls, agent and goal | **State encoder:** two 3×3 convolutions with 32 filters, then the **input layer**, a single linear map 3,872 → 128 with *separate weights for every grid cell* (32 · 11 · 11 = 3,872 inputs) |
+| `a_t` | The action taken at that step (up, down, left, right) | Learned embedding |
+
+The interleaved sequence goes through **4 transformer blocks**, each with causal self-attention (4 heads, `d_model` = 128) and an MLP (128 → 512 → 128, GELU), both writing into a shared **residual stream**. A linear head (128 → 4) reads the residual stream **at the `s_t` token** and gives the action logits. Training is plain behaviour cloning: cross-entropy against the expert's action, where the expert is a breadth-first-search solver with noise.
+
+Two details matter for the rest of the project:
+
+- **The input layer is the only path for goal position.** Because its weights are specific to each cell, a goal far from the training corner reaches the network only through the weights at those cells. This is where the project finds the goal information is lost (exp09).
+- **Hook points everywhere.** The model exposes every head, MLP and residual-stream position, plus a head-mask input. These are the handles used for probing, activation patching, circuit masks, ablation and steering (exp04, exp06, exp08, exp13).
+
+### Information flow during a rollout
+
+At each step `t` the loop works as follows:
+
+1. The environment gives the maze `s_t` and the target return `R_t`.
+2. The two convolutions and the input layer turn the maze into the state token (32×11×11 → 128).
+3. The state token joins the history of earlier tokens, which grows by three tokens per step (the figure shows its size as (3t−1) × 128).
+4. The four blocks transform the sequence, each adding its attention and MLP output to the residual stream.
+5. The linear head on the `s_t` token gives four logits, and the chosen action `a_t` is taken.
+6. The environment returns `s_{t+1}` and `R_{t+1}`, and the loop repeats until the agent reaches the goal or 50 steps have passed.
+
+The first return token at test time is a fixed target of 0.45, chosen from ID data only (exp01). Because attention is causal, a rollout can feed the model just the first `t + 1` time steps and still be exact.
+
 ## Repository layout
 
 | Folder | What is inside |
