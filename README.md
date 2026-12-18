@@ -70,12 +70,6 @@ Each experiment has one prefix, `expNN_<name>`, used identically in `results/`, 
 
 Figures for the setup or shared across experiments: `data_examples.png`, `id_vs_ood.png` (the environment) and `fixes_overview.png` (every fix in exp08, exp11 and exp12 against its control). They are made by `src/viz.py`, `src/make_figures.py`, `src/make_figures2.py` and the analysis scripts above.
 
-### About the notebooks
-
-- **exp01–exp06 and exp08** ran from the same Kaggle notebook ([kaggle.com/code/saadeladdouli/notebookb447af6d57](https://www.kaggle.com/code/saadeladdouli/notebookb447af6d57)), one Kaggle version per experiment, by changing `MODE`. Here it is split into one notebook per experiment with `MODE` / `EXTRA_ARGS` set to the values used; the other cells are identical.
-- **exp07** ran on a laptop CPU from the command line (`python detector.py`). `exp07_detector_local.ipynb` wraps that same command so that every experiment has a notebook.
-- **exp09–exp13** ran on Colab / a GPU with their own notebooks.
-- `*_colab_alternative.ipynb` are Colab copies of exp06 and exp08, kept as reproducibility checks. They are not extra experiments.
 
 ## More figures
 
@@ -98,26 +92,7 @@ Figures for the setup or shared across experiments: `data_examples.png`, `id_vs_
   </tr>
 </table>
 
-## Reproducing
 
-- **All data is generated from seeds.** There are no dataset files to download; `data/README.md` gives the generation recipe for each experiment.
-- **Run order follows the numbering**, since each experiment consumes the outputs of earlier ones (the zoo of exp03 feeds exp04–exp09 and exp11–exp13).
-- **Settings** for the environment, models, training and every analysis are in `configs/HYPERPARAMETERS.md`. Each notebook sets the `MODE` or arguments it was run with.
-- **Compute:** training ran on Kaggle T4×2 GPUs, fine-tuning and data-size runs on Colab Pro (L4, A100), analysis on a laptop CPU; about 50 GPU hours in total.
-- **Every number in the paper comes from files in `results/`.**
-
-### Not included (too large)
-
-Trained model weights, the 1,100 training checkpoints (several GB) and the generated datasets are not in the repository. See `MESSAGE.txt`. They are not needed to check the reported numbers, which come from the files in `results/`.
-
-## Documentation
-
-| File | What it is |
-|---|---|
-| `docs/` (paper) | Paper: LaTeX source and the compiled PDF |
-| [`docs/Mechanistic_Safeguards_Final_Presentation_v6.pptx`](docs/Mechanistic_Safeguards_Final_Presentation_v6.pptx) | Final presentation: the story and the key numbers |
-| [`docs/PROJECT_SUMMARY.md`](docs/PROJECT_SUMMARY.md) | The whole project in two pages |
-| [`docs/REPORT_NOTES.md`](docs/REPORT_NOTES.md) | Every step, choice and reason, in order |
 
 ## Citation
 
